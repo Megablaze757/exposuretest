@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExposureBoost – Premium NFC Gallery</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --charcoal: #0F0F14;
+            --charcoal2: #141422;
+            --purple: #6E4DFF;
+            --pink: #FF4FD8;
+            --silver: #E6E6EB;
+            --muted: #B5B5C3;
+            --border: rgba(255, 255, 255, .14);
+            --glass: rgba(15, 15, 20, .38);
+            --shadow: 0 30px 90px rgba(0, 0, 0, .55);
+            --wa: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--charcoal);
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            touch-action: manipulation;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* STICKY NAV - PURPLE/PINK GRADIENT THEME */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(110, 77, 255, 0.95), rgba(255, 79, 216, 0.95));
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-height: 70px;
+            box-shadow: 0 4px 20px rgba(110, 77, 255, 0.2);
+        }
+
+        .nav.scrolled {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(110, 77, 255, 0.9), rgba(255, 79, 216, 0.9));
+            box-shadow: 0 4px 30px rgba(110, 77, 255, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: left center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-center a {
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: .9rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-center a:hover {
+            color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-center a.active {
+            color: var(--pink);
+            font-weight: 900;
+        }
+
+        .nav-center a.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(110, 77, 255, 0.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--pink);
+            color: white;
+            font-size: 10px;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp:hover {
+            background: linear-gradient(135deg, #1ebe5a, #0d7a6d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-icon {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(110, 77, 255, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(110, 77, 255, 0.98), rgba(255, 79, 216, 0.98));
+            backdrop-filter: blur(30px);
+            padding: 30px 20px 100px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(110, 77, 255, 0.3);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            z-index: 1000;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            transform: translateY(0);
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 18px 24px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.12);
+            text-align: left;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 4px;
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu a:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0.98);
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .mobile-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .mobile-menu .whatsapp {
+            margin-top: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 17px;
+            padding: 20px 24px;
+            min-height: 64px;
+            justify-content: center;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-menu .whatsapp:hover {
+            background: linear-gradient(135deg, #1ebe5a, #0d7a6d);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+        }
+
+        .mobile-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1002;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .mobile-close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(90deg);
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .menu-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+
+            .nav-center,
+            .nav-right .whatsapp {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-right {
+                gap: 8px;
+            }
+
+            .nav {
+                padding: 14px 16px;
+                min-height: 64px;
+            }
+
+            .nav.scrolled {
+                padding: 10px 16px;
+            }
+
+            .whatsapp-icon {
+                display: flex;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .main-container {
+                padding-top: 64px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .mobile-menu a {
+                padding: 20px 24px;
+                min-height: 64px;
+                font-size: 17px;
+            }
+
+            .mobile-menu {
+                top: 64px;
+                padding: 25px 16px 100px;
+            }
+
+            .hamburger {
+                width: 32px;
+                height: 24px;
+            }
+
+            .icon-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .cart-count {
+                top: -3px;
+                right: -3px;
+                min-width: 20px;
+                height: 20px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+        }
+
+        body.menu-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mobile-menu a {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .mobile-menu a:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .mobile-menu a:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .mobile-menu a:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .mobile-menu a:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .mobile-menu a:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .mobile-menu a:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .mobile-menu .whatsapp {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-container {
+            padding-top: 70px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* GALLERY HERO */
+        .gallery-hero {
+            padding: 80px 20px 40px;
+            text-align: center;
+            background: radial-gradient(1200px 700px at 20% 30%, rgba(110, 77, 255, .35), transparent 60%),
+                radial-gradient(900px 500px at 80% 20%, rgba(255, 79, 216, .28), transparent 60%),
+                linear-gradient(180deg, #0F0F14 0%, #141422 100%);
+        }
+
+        .gallery-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gallery-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: none;
+            outline: none;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(110, 77, 255, 0.3);
+        }
+
+        /* GALLERY GRID */
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+        }
+
+        /* GALLERY CARD */
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--purple);
+            box-shadow: 0 30px 60px rgba(110, 77, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metal-badge {
+            background: linear-gradient(135deg, #505060, #707080);
+            color: white;
+        }
+
+        .wood-badge {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+        }
+
+        .plastic-badge {
+            background: linear-gradient(135deg, #3A86FF, #4D9AFF);
+            color: white;
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(15, 15, 20, 0.9) 0%, transparent 30%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .quick-view {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(110, 77, 255, 0.4);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .card-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            padding: 6px 12px;
+            background: rgba(110, 77, 255, 0.15);
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(110, 77, 255, 0.3);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .card-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.6);
+            margin-left: 5px;
+        }
+
+        .add-to-cart-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(110, 77, 255, 0.4);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* QUICK VIEW MODAL */
+        .quick-view-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 15, 20, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .quick-view-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .quick-view-content {
+            background: linear-gradient(135deg, rgba(30, 30, 40, 0.95), rgba(40, 40, 55, 0.95));
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            margin: auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .close-quick-view {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+            border: none;
+            outline: none;
+        }
+
+        .close-quick-view:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .quick-view-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .quick-view-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quick-view-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .quick-view-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .quick-view-details h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .quick-view-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+
+        .quick-view-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .quick-view-features {
+            margin-bottom: 25px;
+        }
+
+        .quick-view-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .quick-view-features li {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-view-features li::before {
+            content: '✓';
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        .quick-view-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-view-actions .add-to-cart-btn {
+            flex: 1;
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            padding: 16px 32px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* CART MODAL */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: var(--charcoal2);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 2001;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            margin: 0;
+        }
+
+        .close-cart {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .close-cart:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .empty-cart p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+
+        .remove-item {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .remove-item:hover {
+            background: rgba(255, 79, 216, 0.2);
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .checkout-btn {
+            margin: 0 30px 30px;
+            padding: 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(110, 77, 255, 0.4);
+        }
+
+        /* NOTIFICATION */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            padding: 20px 30px;
+            border-radius: 14px;
+            font-weight: 600;
+            box-shadow: 0 15px 40px rgba(110, 77, 255, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* FOOTER */
+        .footer-section {
+            background: rgba(15, 15, 20, 0.98);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 280px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            padding: 4px 0;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">£0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-content">
+            <button class="close-quick-view" id="closeQuickView">×</button>
+            <div class="quick-view-grid">
+                <div class="quick-view-image">
+                    <img id="quickViewImage" src="" alt="Card Preview">
+                </div>
+                <div class="quick-view-details">
+                    <h2 id="quickViewTitle"></h2>
+                    <div class="quick-view-price" id="quickViewPrice"></div>
+                    <div class="quick-view-description" id="quickViewDescription"></div>
+                    <div class="quick-view-features" id="quickViewFeatures"></div>
+                    <div class="quick-view-actions">
+                        <button class="add-to-cart-btn" id="quickViewAddToCart">
+                            🛒 Add to Cart
+                        </button>
+                        <button class="btn-secondary" onclick="closeQuickView()">
+                            View More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Item added to cart!
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ExposureBoost Logo" class="logo-img"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.logo-text').style.display='block';">
+            <span class="logo-text">ExposureBoost</span>
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="wood.html">Wood Cards</a>
+            <a href="plastic.html">Plastic Cards</a>
+            <a href="custom.html">Custom Cards</a>
+            <a href="stands.html">Stands</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="https://wa.me/447123456789" class="whatsapp-icon" target="_blank" aria-label="WhatsApp">
+                💬
+            </a>
+            <button class="icon-btn" id="cartIcon" type="button" aria-label="Shopping Cart">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <a href="https://wa.me/447123456789" class="whatsapp" target="_blank">
+                <span>💬</span> WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <button class="mobile-close-btn" id="mobileCloseBtn" type="button" aria-label="Close Menu">×</button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-menu-item">
+            <span>🏠</span> Home
+        </a>
+        <a href="gallery.html" class="mobile-menu-item active">
+            <span>🎨</span> Gallery
+        </a>
+        <a href="wood.html" class="mobile-menu-item">
+            <span>🌳</span> Wood Cards
+        </a>
+        <a href="plastic.html" class="mobile-menu-item">
+            <span>🔵</span> Plastic Cards
+        </a>
+        <a href="custom.html" class="mobile-menu-item">
+            <span>✨</span> Custom Cards
+        </a>
+        <a href="stands.html" class="mobile-menu-item">
+            <span>📱</span> Stands
+        </a>
+
+        <div class="menu-divider"></div>
+
+        <a href="https://wa.me/447123456789" class="whatsapp mobile-menu-item" target="_blank">
+            <span>💬</span> WhatsApp Support
+        </a>
+
+        <div class="menu-footer">
+            Premium NFC Cards & Digital Profiles
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Gallery Hero -->
+        <section class="gallery-hero" id="gallery">
+            <div class="content-container">
+                <h1>Premium NFC Gallery</h1>
+                <p>Explore our complete collection of premium NFC cards. Each design is crafted to make a lasting
+                    impression and comes with a fully customizable digital profile.</p>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-categories">
+                <button class="filter-btn active" data-filter="all">All Cards</button>
+                <button class="filter-btn" data-filter="metal">Metal</button>
+                <button class="filter-btn" data-filter="wood">Wood</button>
+                <button class="filter-btn" data-filter="plastic">Plastic</button>
+                <button class="filter-btn" data-filter="premium">Premium</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="creative">Creative</button>
+            </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <div class="footer-column footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <span class="logo-text">ExposureBoost</span>
+                        </a>
+                        <p class="footer-tagline">
+                            Premium NFC cards that make unforgettable first impressions.
+                            Elevate your brand with luxury digital profiles.
+                        </p>
+                    </div>
+
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <div class="footer-links">
+                            <a href="index.html">Home</a>
+                            <a href="gallery.html">Gallery</a>
+                            <a href="wood.html">Wood Cards</a>
+                            <a href="plastic.html">Plastic Cards</a>
+                            <a href="custom.html">Custom Cards</a>
+                            <a href="stands.html">Stands</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <div class="footer-links">
+                            <a href="mailto:hello@exposureboost.com">hello@exposureboost.com</a>
+                            <a href="tel:+442012345678">+44 20 1234 5678</a>
+                            <a href="https://wa.me/447123456789" target="_blank">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        © 2024 ExposureBoost. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // NAVIGATION FUNCTIONALITY
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const nav = document.getElementById('mainNav');
+            const cartIcon = document.getElementById('cartIcon');
+            const cartCount = document.getElementById('cartCount');
+
+            let isMenuOpen = false;
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Update cart count
+            function updateCart() {
+                const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                cartCount.textContent = count;
+                localStorage.setItem('cart', JSON.stringify(cart));
+            }
+
+            // Mobile menu functions
+            function toggleMobileMenu() {
+                if (isMenuOpen) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            }
+
+            function openMobileMenu() {
+                isMenuOpen = true;
+                hamburgerBtn.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                mobileMenu.classList.add('active');
+                mobileCloseBtn.style.display = 'flex';
+                document.body.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                isMenuOpen = false;
+                hamburgerBtn.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileCloseBtn.style.display = 'none';
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Event listeners
+            hamburgerBtn.addEventListener('click', toggleMobileMenu);
+            mobileCloseBtn.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+            // Close menu when clicking menu links
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.getAttribute('target') === '_blank') {
+                        return;
+                    }
+                    closeMobileMenu();
+                });
+            });
+
+            // Close menu on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isMenuOpen) {
+                    closeMobileMenu();
+                }
+            });
+
+            // Close menu on window resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024 && isMenuOpen) {
+                    closeMobileMenu();
+                }
+            });
+
+            // Sticky navigation
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Highlight active page
+            function highlightActivePage() {
+                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                document.querySelectorAll('.nav-center a, .mobile-menu a').forEach(link => {
+                    const linkPage = link.getAttribute('href');
+                    link.classList.remove('active');
+                    if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Cart functionality
+            const cartModal = document.getElementById('cartModal');
+            const closeCart = document.getElementById('closeCart');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const notification = document.getElementById('notification');
+
+            // Render cart items in modal
+            function renderCartItems() {
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><button class="add-to-cart-btn" onclick="closeCartModal()">Browse Gallery</button></div>';
+                    cartTotal.textContent = '£0';
+                    return;
+                }
+
+                let itemsHTML = '';
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">£${item.price} × ${item.quantity}</div>
+                            </div>
+                            <button class="remove-item" onclick="removeFromCart(${index})">×</button>
+                        </div>
+                    `;
+                });
+
+                cartItems.innerHTML = itemsHTML;
+                cartTotal.textContent = `£${total}`;
+            }
+
+            // Add to cart function
+            function addToCart(card) {
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.name === card.title);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: card.title,
+                        price: card.price,
+                        quantity: 1,
+                        image: card.image
+                    });
+                }
+
+                updateCart();
+                showNotification(`${card.title} added to cart!`);
+                renderCartItems();
+            }
+
+            // Remove from cart
+            function removeFromCart(index) {
+                cart.splice(index, 1);
+                updateCart();
+                renderCartItems();
+            }
+
+            // Show notification
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            // Open cart modal
+            function openCartModal() {
+                cartModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Close cart modal
+            function closeCartModal() {
+                cartModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Checkout functionality
+            function checkout() {
+                if (cart.length === 0) {
+                    showNotification('Your cart is empty!');
+                    return;
+                }
+
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                alert(`Proceeding to checkout. Total: £${total}\n\nThis is a demo. In a real application, this would redirect to a payment processor.`);
+            }
+
+            // Cart event listeners
+            cartIcon.addEventListener('click', openCartModal);
+            closeCart.addEventListener('click', closeCartModal);
+            checkoutBtn.addEventListener('click', checkout);
+
+            // Close modal when clicking outside
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    closeCartModal();
+                }
+            });
+
+            // Initialize
+            updateCart();
+            highlightActivePage();
+            renderCartItems();
+
+            // Sample data for gallery cards
+            const galleryCards = [
+                {
+                    id: 1,
+                    title: "Executive Metal",
+                    category: ["metal", "business", "premium"],
+                    price: 95,
+                    description: "Premium metal card with brushed finish. Perfect for executives and high-level professionals.",
+                    image: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Brushed Metal Finish", "NFC Enabled", "Custom Digital Profile", "24/7 Support"],
+                    badge: "metal"
+                },
+                {
+                    id: 2,
+                    title: "Natural Wood",
+                    category: ["wood", "creative"],
+                    price: 85,
+                    description: "Sustainable wood card with natural grain. Ideal for eco-conscious brands and creatives.",
+                    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Sustainable Wood", "Unique Grain Pattern", "NFC Enabled", "Eco-Friendly"],
+                    badge: "wood"
+                },
+                {
+                    id: 3,
+                    title: "Modern Plastic",
+                    category: ["plastic", "creative", "business"],
+                    price: 75,
+                    description: "Sleek plastic card with vibrant colors. Great for startups and modern businesses.",
+                    image: "https://images.unsplash.com/photo-1628624747186-68ff6c4c4a12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Vibrant Colors", "Sleek Design", "NFC Enabled", "Lightweight"],
+                    badge: "plastic"
+                },
+                {
+                    id: 4,
+                    title: "Black Carbon",
+                    category: ["metal", "premium", "business"],
+                    price: 120,
+                    description: "Exclusive carbon fiber card with black matte finish. For the ultimate premium experience.",
+                    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Carbon Fiber", "Matte Black Finish", "NFC Enabled", "Premium Package"],
+                    badge: "premium"
+                },
+                {
+                    id: 5,
+                    title: "Rose Gold",
+                    category: ["metal", "premium"],
+                    price: 110,
+                    description: "Elegant rose gold metal card. Makes a sophisticated statement for luxury brands.",
+                    image: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Rose Gold Finish", "Premium Weight", "NFC Enabled", "Luxury Packaging"],
+                    badge: "metal"
+                },
+                {
+                    id: 6,
+                    title: "Bamboo Wood",
+                    category: ["wood", "creative"],
+                    price: 90,
+                    description: "Sustainable bamboo card with unique texture. Perfect for wellness and lifestyle brands.",
+                    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Bamboo Material", "Unique Texture", "NFC Enabled", "Sustainable"],
+                    badge: "wood"
+                },
+                {
+                    id: 7,
+                    title: "Clear Acrylic",
+                    category: ["plastic", "creative"],
+                    price: 80,
+                    description: "Transparent acrylic card with modern appeal. Ideal for tech companies and designers.",
+                    image: "https://images.unsplash.com/photo-1628624747186-68ff6c4c4a12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Transparent Acrylic", "Modern Design", "NFC Enabled", "Sleek Look"],
+                    badge: "plastic"
+                },
+                {
+                    id: 8,
+                    title: "Brass Edition",
+                    category: ["metal", "premium", "business"],
+                    price: 115,
+                    description: "Solid brass card with antique finish. For professionals who value tradition and quality.",
+                    image: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    features: ["Solid Brass", "Antique Finish", "NFC Enabled", "Heavy Weight"],
+                    badge: "metal"
+                }
+            ];
+
+            // Quick View Modal
+            const quickViewModal = document.getElementById('quickViewModal');
+            const closeQuickViewBtn = document.getElementById('closeQuickView');
+            let currentCard = null;
+
+            // Open quick view
+            function openQuickView(card) {
+                currentCard = card;
+
+                document.getElementById('quickViewTitle').textContent = card.title;
+                document.getElementById('quickViewPrice').textContent = `£${card.price}`;
+                document.getElementById('quickViewImage').src = card.image;
+                document.getElementById('quickViewImage').alt = card.title;
+                document.getElementById('quickViewDescription').textContent = card.description;
+
+                // Create features list
+                const featuresHTML = `
+                    <ul>
+                        ${card.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                `;
+                document.getElementById('quickViewFeatures').innerHTML = featuresHTML;
+
+                // Set add to cart button
+                document.getElementById('quickViewAddToCart').onclick = () => {
+                    addToCart(card);
+                    closeQuickViewModal();
+                };
+
+                quickViewModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Close quick view modal
+            function closeQuickViewModal() {
+                quickViewModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Event listeners for quick view
+            closeQuickViewBtn.addEventListener('click', closeQuickViewModal);
+            quickViewModal.addEventListener('click', (e) => {
+                if (e.target === quickViewModal) closeQuickViewModal();
+            });
+
+            // Generate gallery cards
+            function generateGalleryCards(filter = 'all') {
+                const galleryGrid = document.getElementById('galleryGrid');
+                galleryGrid.innerHTML = '';
+
+                const filteredCards = filter === 'all'
+                    ? galleryCards
+                    : galleryCards.filter(card => card.category.includes(filter));
+
+                filteredCards.forEach(card => {
+                    const cardElement = document.createElement('div');
+                    cardElement.className = 'gallery-card';
+                    cardElement.setAttribute('data-category', card.category.join(' '));
+
+                    // Determine badge class
+                    let badgeClass = '';
+                    switch (card.badge) {
+                        case 'metal': badgeClass = 'metal-badge'; break;
+                        case 'wood': badgeClass = 'wood-badge'; break;
+                        case 'plastic': badgeClass = 'plastic-badge'; break;
+                        case 'premium': badgeClass = 'premium-badge'; break;
+                    }
+
+                    cardElement.innerHTML = `
+                        <div class="card-badge ${badgeClass}">${card.badge.charAt(0).toUpperCase() + card.badge.slice(1)}</div>
+                        <div class="card-image">
+                            <img src="${card.image}" alt="${card.title}">
+                            <div class="card-overlay">
+                                <button class="quick-view" onclick="openQuickView(${card.id})">Quick View</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">${card.title}</h3>
+                            <p class="card-description">${card.description}</p>
+                            <div class="card-features">
+                                ${card.features.map(feature => `<span class="feature-tag">${feature}</span>`).join('')}
+                            </div>
+                            <div class="card-footer">
+                                <div class="card-price">£${card.price} <span>one-time</span></div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${card.id})">
+                                    🛒 Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    galleryGrid.appendChild(cardElement);
+
+                    // Add event listeners
+                    const addBtn = cardElement.querySelector('.add-to-cart-btn');
+                    addBtn.onclick = () => addToCart(card);
+
+                    const quickViewBtn = cardElement.querySelector('.quick-view');
+                    quickViewBtn.onclick = () => openQuickView(card);
+                });
+            }
+
+            // Filter functionality
+            function setupFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // Remove active class from all buttons
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        // Add active class to clicked button
+                        btn.classList.add('active');
+                        // Filter cards
+                        const filter = btn.getAttribute('data-filter');
+                        generateGalleryCards(filter);
+                    });
+                });
+            }
+
+            // Generate gallery cards
+            generateGalleryCards();
+            setupFilters();
+
+            // Add touch support for mobile
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('touchstart', function () {
+                    this.style.transform = 'scale(0.95)';
+                });
+                button.addEventListener('touchend', function () {
+                    this.style.transform = '';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

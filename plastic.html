@@ -1,0 +1,4616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plastic Cards – Vibrant Plastic NFC Cards</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+:root {
+    /* PLASTIC THEME COLORS - Vibrant, modern tones */
+    --plastic-primary: #2196F3;
+    --plastic-secondary: #9C27B0;
+    --plastic-accent: #FF4081;
+    --plastic-dark: #0A1A2F;
+    --plastic-light: #E3F2FD;
+    --plastic-gradient: linear-gradient(135deg, #2196F3, #9C27B0);
+    --plastic-dark-gradient: linear-gradient(135deg, #0A1A2F, #1A2B4F);
+    --plastic-shadow: 0 30px 90px rgba(33, 150, 243, .25);
+    --plastic-glass: rgba(33, 150, 243, .15);
+    
+    /* PLASTIC BACKGROUNDS */
+    --plastic-bg-dark: #0A1A2F;
+    --plastic-bg-darker: #1A2B4F;
+    --plastic-nav-bg: linear-gradient(135deg, rgba(33, 150, 243, 0.95), rgba(156, 39, 176, 0.95));
+    --plastic-nav-scrolled: linear-gradient(135deg, rgba(33, 150, 243, 0.9), rgba(156, 39, 176, 0.9));
+    --plastic-menu-bg: linear-gradient(135deg, rgba(33, 150, 243, 0.98), rgba(156, 39, 176, 0.98));
+    
+    /* PLASTIC COLOR BACKGROUNDS */
+    --black-plastic-bg: linear-gradient(135deg, #2D2D2D, #1A1A1A);
+    --blue-plastic-bg: linear-gradient(135deg, #2196F3, #0D47A1);
+    --purple-plastic-bg: linear-gradient(135deg, #9C27B0, #6A1B9A);
+    --red-plastic-bg: linear-gradient(135deg, #F44336, #C62828);
+    --green-plastic-bg: linear-gradient(135deg, #4CAF50, #2E7D32);
+    --yellow-plastic-bg: linear-gradient(135deg, #FFEB3B, #F9A825);
+    --orange-plastic-bg: linear-gradient(135deg, #FF9800, #EF6C00);
+    --pink-plastic-bg: linear-gradient(135deg, #E91E63, #AD1457);
+    --white-plastic-bg: linear-gradient(135deg, #FFFFFF, #E0E0E0);
+    --silver-plastic-bg: linear-gradient(135deg, #B0BEC5, #78909C);
+    --gold-plastic-bg: linear-gradient(135deg, #FFD700, #FFAB00);
+    
+    /* CAROUSEL SECTION BACKGROUNDS */
+    --carousel-black-bg: linear-gradient(135deg, #0A1A2F 0%, #2D2D2D 100%);
+    --carousel-blue-bg: linear-gradient(135deg, #0A1A2F 0%, #0D47A1 100%);
+    --carousel-purple-bg: linear-gradient(135deg, #0A1A2F 0%, #6A1B9A 100%);
+    --carousel-red-bg: linear-gradient(135deg, #0A1A2F 0%, #C62828 100%);
+    --carousel-green-bg: linear-gradient(135deg, #0A1A2F 0%, #2E7D32 100%);
+    --carousel-yellow-bg: linear-gradient(135deg, #0A1A2F 0%, #F9A825 100%);
+    --carousel-orange-bg: linear-gradient(135deg, #0A1A2F 0%, #EF6C00 100%);
+    --carousel-pink-bg: linear-gradient(135deg, #0A1A2F 0%, #AD1457 100%);
+    --carousel-white-bg: linear-gradient(135deg, #0A1A2F 0%, #E0E0E0 100%);
+    --carousel-silver-bg: linear-gradient(135deg, #0A1A2F 0%, #78909C 100%);
+    --carousel-gold-bg: linear-gradient(135deg, #0A1A2F 0%, #FFAB00 100%);
+    
+    /* Additional variables */
+    --white: #FFFFFF;
+    --black: #0A1A2F;
+    --wa: #25D366;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%);
+    transition: background 0.4s ease;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    background-attachment: fixed;
+}
+
+html {
+    background: linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%);
+    transition: background 0.4s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* STICKY NAV - PLASTIC THEME */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--plastic-nav-bg);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(227, 242, 253, 0.3);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 70px;
+    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.2);
+}
+
+.nav.scrolled {
+    padding: 12px 20px;
+    background: var(--plastic-nav-scrolled);
+    box-shadow: 0 4px 30px rgba(33, 150, 243, 0.3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 100%;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: left center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg);
+}
+
+.nav-center {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-center a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 900;
+    font-size: .9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    padding: 5px 0;
+    position: relative;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-center a:hover {
+    color: var(--plastic-light);
+    transform: translateY(-2px);
+}
+
+.nav-center a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--plastic-light);
+    transition: width 0.3s ease;
+}
+
+.nav-center a:hover::after {
+    width: 100%;
+}
+
+.nav-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    color: var(--white);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+}
+
+.icon-btn:hover {
+    background: rgba(227, 242, 253, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--plastic-light);
+    color: var(--black);
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 2px solid rgba(227, 242, 253, 0.5);
+}
+
+.whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: var(--white);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+}
+
+.whatsapp:hover {
+    background: linear-gradient(135deg, #1ebe5a, #0d7a6d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-icon {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: var(--white);
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+}
+
+/* SIMPLE MOBILE MENU OVERLAY */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 26, 47, 0.95);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* SIMPLE MOBILE MENU */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--plastic-menu-bg);
+    backdrop-filter: blur(30px);
+    padding: 30px 20px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+.mobile-menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.15);
+    text-align: left;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    margin-bottom: 4px;
+    -webkit-tap-highlight-color: rgba(227, 242, 253, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu a:active {
+    background: rgba(227, 242, 253, 0.25);
+}
+
+.mobile-menu a:hover {
+    background: rgba(227, 242, 253, 0.25);
+}
+
+.mobile-menu .whatsapp {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 17px;
+    padding: 20px 24px;
+    min-height: 64px;
+    justify-content: center;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-menu .whatsapp:hover {
+    background: linear-gradient(135deg, #1ebe5a, #0d7a6d);
+}
+
+.mobile-close-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.2);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--white);
+    cursor: pointer;
+    z-index: 1002;
+    transition: all 0.3s ease;
+}
+
+.mobile-close-btn.show {
+    display: flex;
+}
+
+.mobile-close-btn:hover {
+    background: rgba(227, 242, 253, 0.3);
+    transform: rotate(90deg);
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(227, 242, 253, 0.25);
+    margin: 20px 0;
+    width: 100%;
+}
+
+.menu-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    border-top: 1px solid rgba(227, 242, 253, 0.2);
+}
+
+/* Show hamburger and hide desktop nav on mobile */
+@media (max-width: 1024px) {
+    .nav-center,
+    .nav-right .whatsapp {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+
+    .nav {
+        padding: 14px 16px;
+        min-height: 64px;
+    }
+
+    .nav.scrolled {
+        padding: 10px 16px;
+    }
+
+    .whatsapp-icon {
+        display: flex;
+    }
+
+    .main-container {
+        padding-top: 64px;
+    }
+
+    section[id] {
+        scroll-margin-top: 75px;
+    }
+}
+
+@media (max-width: 767px) {
+    .mobile-menu a {
+        padding: 20px 24px;
+        min-height: 64px;
+        font-size: 17px;
+    }
+
+    .mobile-menu {
+        padding: 25px 16px 100px;
+    }
+
+    .hamburger {
+        width: 32px;
+        height: 24px;
+    }
+
+    .icon-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .cart-count {
+        top: -3px;
+        right: -3px;
+        min-width: 20px;
+        height: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+.mobile-menu a {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.mobile-menu a:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.mobile-menu a:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.mobile-menu a:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.mobile-menu a:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.mobile-menu a:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.mobile-menu a:nth-child(6) {
+    animation-delay: 0.35s;
+}
+
+.mobile-menu .whatsapp {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-container {
+    padding-top: 70px;
+    position: relative;
+    z-index: 1;
+}
+
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    section[id] {
+        scroll-margin-top: 80px;
+    }
+}
+
+/* HERO SECTION - PLASTIC THEME */
+.hero-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 80px;
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(1200px 700px at 20% 30%, rgba(33, 150, 243, .45), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, rgba(156, 39, 176, .35), transparent 60%),
+        linear-gradient(135deg, #1A2B4F 0%, #0A1A2F 100%);
+}
+
+.hero-bg-blob {
+    position: absolute;
+    inset: auto auto 10% -18%;
+    width: 560px;
+    height: 560px;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: .45;
+    z-index: 0;
+    transform: translateZ(0);
+    background: linear-gradient(135deg, rgba(33, 150, 243, .85), rgba(156, 39, 176, .78));
+}
+
+.hero-bg-blob.b2 {
+    inset: -18% -22% auto auto;
+    width: 520px;
+    height: 520px;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: .35;
+    z-index: 0;
+    transform: translateZ(0);
+    background: linear-gradient(135deg, rgba(156, 39, 176, .75), rgba(33, 150, 243, .65));
+}
+
+.hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    text-shadow: 0 2px 10px rgba(33, 150, 243, 0.3);
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+}
+
+.hero-card-container {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 5 / 3;
+    height: auto;
+    margin: 0 auto 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: visible;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: none !important;
+}
+
+.hero-card:hover img {
+    transform: scale(1.05);
+}
+
+.hero-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    display: block;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.35));
+}
+
+.hero-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.hero-subtext {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* BUTTONS - PLASTIC THEME */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    font-size: 15px;
+    white-space: nowrap;
+    min-width: 140px;
+    height: 48px;
+}
+
+.btn-primary {
+    background: var(--plastic-gradient);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.6);
+    background: linear-gradient(135deg, #64B5F6, #BA68C8);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    border-color: var(--plastic-light);
+}
+
+.hero-cta {
+    margin-top: 40px;
+}
+
+/* BESTSELLERS SECTION - PLASTIC THEME */
+.bestsellers-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.bestsellers-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--plastic-primary), transparent);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--white);
+    text-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+}
+
+.section-subtitle {
+    font-size: 1.08rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.bestsellers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.bestseller-card {
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+/* Plastic color backgrounds */
+.bestseller-card.blue {
+    background: radial-gradient(circle at top, rgba(33, 150, 243, 0.9), rgba(13, 71, 161, 0.95));
+    color: #E3F2FD;
+}
+
+.bestseller-card.purple {
+    background: radial-gradient(circle at top, rgba(156, 39, 176, 0.9), rgba(106, 27, 154, 0.95));
+    color: #F3E5F5;
+}
+
+.bestseller-card.black {
+    background: radial-gradient(circle at top, rgba(45, 45, 45, 0.9), rgba(26, 26, 26, 0.95));
+    color: #E0E0E0;
+}
+
+.bestseller-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.bestseller-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* IMAGE CONTAINER - PERFECT FIT */
+.bestseller-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    position: relative;
+    padding: 0;
+}
+
+/* WebP container - FULL WIDTH */
+.bestseller-image .webp-container {
+    width: 95%;
+    height: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* WebP images - PERFECT FIT */
+.bestseller-image img.webp-image {
+    width: 95%;
+    height: 95%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 12px;
+}
+
+.bestseller-card:hover .bestseller-image img.webp-image {
+    transform: scale(1.05);
+}
+
+.bestseller-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.bestseller-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.bestseller-card.blue .bestseller-description {
+    color: rgba(227, 242, 253, 0.9);
+}
+
+.bestseller-card.purple .bestseller-description {
+    color: rgba(243, 229, 245, 0.9);
+}
+
+.bestseller-card.black .bestseller-description {
+    color: rgba(224, 224, 224, 0.9);
+}
+
+.bestseller-price {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.bestseller-card.blue .bestseller-price {
+    color: #E3F2FD;
+}
+
+.bestseller-card.purple .bestseller-price {
+    color: #F3E5F5;
+}
+
+.bestseller-card.black .bestseller-price {
+    color: #E0E0E0;
+}
+
+.bestseller-price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.bestseller-card.blue .bestseller-price span {
+    color: rgba(227, 242, 253, 0.7);
+}
+
+.bestseller-card.purple .bestseller-price span {
+    color: rgba(243, 229, 245, 0.7);
+}
+
+.bestseller-card.black .bestseller-price span {
+    color: rgba(224, 224, 224, 0.7);
+}
+
+.bestseller-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.bestseller-actions .btn {
+    flex: 1;
+}
+
+/* Button colors for plastic cards */
+.bestseller-card.blue .btn-primary {
+    background: rgba(0, 0, 0, 0.7);
+    color: #E3F2FD;
+    border: 1px solid rgba(227, 242, 253, 0.3);
+}
+
+.bestseller-card.purple .btn-primary {
+    background: rgba(0, 0, 0, 0.7);
+    color: #F3E5F5;
+    border: 1px solid rgba(243, 229, 245, 0.3);
+}
+
+.bestseller-card.black .btn-primary {
+    background: rgba(255, 255, 255, 0.7);
+    color: #0A1A2F;
+    border: 1px solid rgba(224, 224, 224, 0.3);
+}
+
+.bestseller-card.blue .btn-secondary,
+.bestseller-card.purple .btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: #E3F2FD;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bestseller-card.black .btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: #E0E0E0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* CAROUSEL SECTION - PROPER CAROUSEL */
+.carousel-section {
+    padding: 100px 20px;
+    background: var(--carousel-blue-bg);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.carousel-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--plastic-primary), transparent);
+    z-index: 2;
+}
+
+.carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.carousel-section .section-header {
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.carousel-section .section-title {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+/* Carousel Styles */
+.plastic-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 60px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media (max-width: 768px) {
+    .plastic-carousel-wrapper {
+        padding: 0 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .plastic-carousel-wrapper {
+        padding: 0 20px;
+    }
+}
+
+.plastic-carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    gap: 30px;
+    padding: 10px 0;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.plastic-carousel-track.swiping {
+    transition: none;
+}
+
+.plastic-carousel-card {
+    flex: 0 0 calc(33.333% - 20px);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    min-width: 300px;
+}
+
+@media (max-width: 1024px) {
+    .plastic-carousel-card {
+        flex: 0 0 calc(50% - 15px);
+    }
+}
+
+@media (max-width: 768px) {
+    .plastic-carousel-card {
+        flex: 0 0 calc(100% - 0px);
+        min-width: 280px;
+    }
+}
+
+/* Plastic color backgrounds for carousel cards */
+.plastic-carousel-card.black {
+    background: radial-gradient(circle at top, rgba(45, 45, 45, 0.9), rgba(26, 26, 26, 0.95));
+    color: #E0E0E0;
+}
+
+.plastic-carousel-card.blue {
+    background: radial-gradient(circle at top, rgba(33, 150, 243, 0.9), rgba(13, 71, 161, 0.95));
+    color: #E3F2FD;
+}
+
+.plastic-carousel-card.purple {
+    background: radial-gradient(circle at top, rgba(156, 39, 176, 0.9), rgba(106, 27, 154, 0.95));
+    color: #F3E5F5;
+}
+
+.plastic-carousel-card.red {
+    background: radial-gradient(circle at top, rgba(244, 67, 54, 0.9), rgba(198, 40, 40, 0.95));
+    color: #FFEBEE;
+}
+
+.plastic-carousel-card.green {
+    background: radial-gradient(circle at top, rgba(76, 175, 80, 0.9), rgba(46, 125, 50, 0.95));
+    color: #E8F5E9;
+}
+
+.plastic-carousel-card.yellow {
+    background: radial-gradient(circle at top, rgba(255, 235, 59, 0.9), rgba(249, 168, 37, 0.95));
+    color: #1A1A1A;
+}
+
+.plastic-carousel-card.orange {
+    background: radial-gradient(circle at top, rgba(255, 152, 0, 0.9), rgba(239, 108, 0, 0.95));
+    color: #FFF3E0;
+}
+
+.plastic-carousel-card.pink {
+    background: radial-gradient(circle at top, rgba(233, 30, 99, 0.9), rgba(173, 20, 87, 0.95));
+    color: #FCE4EC;
+}
+
+.plastic-carousel-card.white {
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.9), rgba(224, 224, 224, 0.95));
+    color: #1A1A1A;
+}
+
+.plastic-carousel-card.gold {
+    background: radial-gradient(
+        circle at top,
+        rgba(236, 216, 168, 0.95),
+        rgba(198, 168, 105, 0.98)
+    );
+    color: #1a1a1a;
+}
+
+.plastic-carousel-card.silver {
+    background: linear-gradient(135deg,
+        rgba(250, 252, 255, 0.98) 0%,
+        rgba(214, 225, 234, 0.96) 28%,
+        rgba(190, 205, 220, 0.94) 55%,
+        rgba(120, 144, 156, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 26px 80px rgba(176, 190, 197, 0.32);
+    color: #0A1A2F;
+}
+
+.plastic-carousel-card.silver::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 15%,
+        rgba(33, 150, 243, 0.20) 0%,
+        rgba(156, 39, 176, 0.14) 22%,
+        rgba(233, 30, 99, 0.10) 40%,
+        rgba(255, 255, 255, 0.00) 70%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.9;
+}
+
+.plastic-carousel-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.plastic-carousel-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    position: relative;
+}
+
+.plastic-carousel-image img {
+    width: 95%;
+    height: 95%;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+}
+
+.plastic-carousel-card:hover .plastic-carousel-image img {
+    transform: scale(1.05);
+}
+
+.plastic-carousel-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.plastic-carousel-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.plastic-carousel-price {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.plastic-carousel-price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.plastic-carousel-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.plastic-carousel-actions .btn {
+    flex: 1;
+}
+
+/* Carousel Navigation Arrows */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(227, 242, 253, 0.3);
+    border: 1px solid rgba(227, 242, 253, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    color: var(--white);
+    font-size: 24px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-nav:hover {
+    background: rgba(227, 242, 253, 0.5);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
+.carousel-nav.prev {
+    left: 0;
+}
+
+.carousel-nav.next {
+    right: 0;
+}
+
+.carousel-nav.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: translateY(-50%) scale(1);
+}
+
+@media (max-width: 768px) {
+    .carousel-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
+
+/* Carousel Dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.3);
+    border: 1px solid rgba(227, 242, 253, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+    background: var(--plastic-light);
+    border-color: var(--plastic-light);
+    transform: scale(1.2);
+}
+
+.carousel-dot:hover {
+    background: rgba(227, 242, 253, 0.5);
+    transform: scale(1.1);
+}
+
+/* WHY CHOOSE SECTION - PLASTIC THEME */
+.why-choose-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.why-choose-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--plastic-primary), transparent);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.benefit-card {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(10px);
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--plastic-light);
+    box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+    background: rgba(33, 150, 243, 0.15);
+}
+
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(33, 150, 243, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--white);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+}
+
+.benefit-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.benefit-description {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* TESTIMONIALS SECTION - PLASTIC THEME */
+.testimonials-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1A2B4F 0%, #0A1A2F 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonials-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--plastic-primary), transparent);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.testimonial-card {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.testimonial-quote {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.testimonial-role {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* CUSTOM LOGO SECTION - OPTIMIZED FOR MOBILE */
+.custom-logo-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-logo-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--plastic-primary), transparent);
+}
+
+.custom-logo-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-builder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.preview-container {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 24px;
+    padding: 25px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(227, 242, 253, 0.3);
+}
+
+.preview-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.card-counter {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--plastic-light);
+    background: rgba(33, 150, 243, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.preview-card-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.preview-card {
+    width: 100%;
+    max-width: 350px;
+    height: 220px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.preview-card:hover {
+    transform: scale(1.02);
+}
+
+.preview-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-logo {
+    max-width: 70%;
+    max-height: 70%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    display: none;
+}
+
+.preview-logo.visible {
+    display: block;
+}
+
+.preview-placeholder {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    opacity: 0.6;
+}
+
+.placeholder-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.placeholder-subtext {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+.preview-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+.selected-card-info {
+    text-align: left;
+}
+
+.card-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.finish-type {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.preview-price {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--plastic-light);
+}
+
+.clear-card-btn {
+    width: 100%;
+    padding: 16px;
+    background: rgba(33, 150, 243, 0.15);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    -webkit-tap-highlight-color: rgba(227, 242, 253, 0.1);
+}
+
+.clear-card-btn:hover {
+    background: rgba(33, 150, 243, 0.25);
+    transform: translateY(-2px);
+}
+
+.clear-card-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.selection-options {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.plastic-colors-section {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    backdrop-filter: blur(10px);
+    order: 1;
+    margin-top: -10px;
+}
+
+.plastic-colors-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.plastic-colors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+@media (max-width: 1024px) {
+    .plastic-colors-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .plastic-colors-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .plastic-colors-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+    }
+}
+
+.plastic-color-option {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    min-height: 30px;
+}
+
+.plastic-color-option:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.plastic-color-option.selected {
+    border-color: var(--white);
+    box-shadow: 0 0 0 2px var(--white), 0 2px 5px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.color-label {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    padding: 1px 2px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 3px;
+    margin: 0 2px;
+    line-height: 1;
+    display: none;
+}
+
+.plastic-color-option[data-color="yellow"] .color-label,
+.plastic-color-option[data-color="white"] .color-label,
+.plastic-color-option[data-color="gold"] .color-label {
+    color: #1A1A1A;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.plastic-color-option.selected .color-label,
+.plastic-color-option:hover .color-label {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .color-label {
+        font-size: 0.5rem;
+        padding: 1px;
+    }
+}
+
+.finish-section {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    backdrop-filter: blur(10px);
+    order: 2;
+}
+
+.finish-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.finish-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.finish-option {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 2px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.finish-option:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.finish-option.selected {
+    background: rgba(33, 150, 243, 0.2);
+    border-color: var(--plastic-light);
+}
+
+.finish-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.finish-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.finish-price {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.logo-upload-section {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    backdrop-filter: blur(10px);
+    order: 3;
+}
+
+.logo-upload-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.upload-container {
+    width: 100%;
+}
+
+.upload-area {
+    border: 2px dashed rgba(227, 242, 253, 0.5);
+    border-radius: 16px;
+    padding: 30px 20px;
+    background: rgba(227, 242, 253, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-bottom: 20px;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.upload-area:hover {
+    border-color: var(--plastic-light);
+    background: rgba(227, 242, 253, 0.1);
+    transform: translateY(-2px);
+}
+
+.upload-area.drag-over {
+    border-color: var(--plastic-light);
+    background: rgba(227, 242, 253, 0.15);
+    border-style: solid;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    color: rgba(227, 242, 253, 0.7);
+    margin-bottom: 15px;
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.upload-subtext {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.upload-hint {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 10px;
+    font-style: italic;
+}
+
+#logoFileInput {
+    display: none;
+}
+
+.upload-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+@media (min-width: 480px) {
+    .upload-actions {
+        flex-direction: row;
+    }
+}
+
+.upload-btn, .clear-logo-btn {
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.upload-btn {
+    background: var(--plastic-gradient);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.clear-logo-btn {
+    background: rgba(33, 150, 243, 0.15);
+    color: var(--white);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+}
+
+.clear-logo-btn:hover {
+    background: rgba(33, 150, 243, 0.25);
+    transform: translateY(-2px);
+}
+
+.clear-logo-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.logo-size-section {
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+    backdrop-filter: blur(10px);
+    order: 4;
+}
+
+.logo-size-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.logo-size-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.size-slider-container {
+    width: 100%;
+}
+
+.size-slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(227, 242, 253, 0.2);
+    border-radius: 4px;
+    outline: none;
+}
+
+.size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--plastic-light);
+    cursor: pointer;
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.size-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--plastic-light);
+    cursor: pointer;
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.size-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--plastic-light);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.size-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.size-preset-btn {
+    padding: 10px;
+    background: rgba(227, 242, 253, 0.1);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.size-preset-btn:hover {
+    background: rgba(227, 242, 253, 0.2);
+}
+
+.size-preset-btn.active {
+    background: var(--plastic-gradient);
+    border-color: var(--plastic-light);
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--plastic-gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+    margin-top: 25px;
+    order: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.add-to-cart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(33, 150, 243, 0.4);
+}
+
+.whatsapp-help {
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(37, 211, 102, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    backdrop-filter: blur(10px);
+    order: 6;
+}
+
+@media (min-width: 992px) {
+    .logo-builder-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin: 40px 0;
+    }
+    
+    .preview-container,
+    .plastic-colors-section,
+    .finish-section,
+    .logo-upload-section,
+    .logo-size-section,
+    .add-to-cart-btn,
+    .whatsapp-help {
+        order: 0;
+    }
+    
+    .selection-options {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .plastic-colors-section {
+        padding: 20px;
+        margin-top: 0;
+    }
+    
+    .plastic-colors-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+    }
+    
+    .plastic-color-option {
+        min-height: 40px;
+        border-radius: 8px;
+    }
+    
+    .color-label {
+        font-size: 0.65rem;
+        padding: 2px 4px;
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .bestsellers-grid,
+    .benefits-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .custom-logo-section {
+        padding: 60px 20px;
+    }
+
+    .preview-card {
+        height: 200px;
+    }
+
+    .upload-area {
+        padding: 25px 15px;
+        min-height: 160px;
+    }
+
+    .upload-text {
+        font-size: 1rem;
+    }
+
+    .upload-subtext {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .bestseller-actions,
+    .plastic-carousel-actions {
+        flex-direction: column;
+    }
+
+    .preview-card {
+        height: 180px;
+    }
+
+    .plastic-colors-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+    }
+    
+    .plastic-color-option {
+        min-height: 28px;
+        border-radius: 5px;
+    }
+}
+
+/* FINISH MODAL - PLASTIC THEME */
+.finish-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 26, 47, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.finish-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.finish-content {
+    background: linear-gradient(135deg, rgba(10, 26, 47, 0.95), rgba(26, 43, 79, 0.98));
+    border-radius: 24px;
+    padding: 30px;
+    max-width: 500px;
+    width: 95%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    box-shadow: 0 40px 80px rgba(33, 150, 243, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    animation: modalAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(10px);
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-finish {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.15);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.close-finish:hover {
+    background: rgba(227, 242, 253, 0.3);
+    transform: rotate(90deg);
+}
+
+.finish-header {
+    margin-bottom: 30px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.finish-header h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--white);
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+}
+
+.finish-header p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Quantity Controls - IMPROVED FOR MOBILE */
+.quantity-controls {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(227, 242, 253, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+}
+
+.quantity-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.quantity-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.2);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: rgba(227, 242, 253, 0.1);
+}
+
+.quantity-btn:hover:not(:disabled) {
+    background: rgba(227, 242, 253, 0.3);
+    transform: scale(1.1);
+}
+
+.quantity-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.quantity-input {
+    width: 80px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(227, 242, 253, 0.1);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.quantity-input:focus {
+    border-color: var(--plastic-light);
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.3);
+}
+
+.quantity-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+@media (min-width: 480px) {
+    .quantity-presets {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.quantity-preset-btn {
+    padding: 12px 8px;
+    background: rgba(227, 242, 253, 0.1);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: rgba(227, 242, 253, 0.1);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.quantity-preset-btn:hover {
+    background: rgba(227, 242, 253, 0.2);
+}
+
+.quantity-preset-btn.active {
+    background: var(--plastic-gradient);
+    border-color: var(--plastic-light);
+}
+
+/* Cart Modal - PLASTIC THEME */
+.cart-modal {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background: linear-gradient(135deg, #0A1A2F, #1A2B4F);
+    border-left: 1px solid rgba(227, 242, 253, 0.2);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -20px 0 60px rgba(33, 150, 243, 0.3);
+}
+
+@media (max-width: 768px) {
+    .cart-modal {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+.cart-modal.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 1px solid rgba(227, 242, 253, 0.2);
+}
+
+.cart-header h3 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--white);
+    margin: 0;
+}
+
+.close-cart {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.2);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-cart:hover {
+    background: rgba(227, 242, 253, 0.3);
+    transform: rotate(90deg);
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(227, 242, 253, 0.7);
+}
+
+.empty-cart p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: rgba(227, 242, 253, 0.1);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(227, 242, 253, 0.2);
+}
+
+.cart-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.cart-item-price {
+    color: rgba(227, 242, 253, 0.8);
+    font-size: 0.85rem;
+}
+
+.remove-item {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(227, 242, 253, 0.2);
+    border: 1px solid rgba(227, 242, 253, 0.3);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.remove-item:hover {
+    background: rgba(227, 242, 253, 0.3);
+    border-color: var(--plastic-light);
+    color: var(--plastic-light);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-top: 1px solid rgba(227, 242, 253, 0.2);
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--white);
+}
+
+.checkout-btn {
+    margin: 0 25px 25px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--plastic-gradient);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+}
+
+/* Notification - PLASTIC THEME */
+.notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--plastic-gradient);
+    color: var(--white);
+    padding: 18px 25px;
+    border-radius: 14px;
+    font-weight: 600;
+    box-shadow: 0 15px 40px rgba(33, 150, 243, 0.3);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 3000;
+    max-width: 300px;
+}
+
+@media (max-width: 768px) {
+    .notification {
+        right: 20px;
+        left: 20px;
+        max-width: none;
+    }
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+    
+@media (max-width: 767px) {
+    .hero-card:hover {
+        transform: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+    <!-- FINISH SELECTION MODAL -->
+    <div class="finish-modal" id="finishModal">
+        <div class="finish-content">
+            <button class="close-finish" id="closeFinish">×</button>
+            <div class="finish-header">
+                <h3>Select Finish Type</h3>
+                <p>Choose your finish for your <span id="selectedPlasticText" class="highlight-text">Blue</span> plastic card</p>
+            </div>
+
+            <div class="finish-options">
+                <div class="finish-option" data-finish="matte">
+                    <div class="finish-image">
+                        <span>🔳</span>
+                    </div>
+                    <div class="finish-label">
+                        <span>🔳</span> Matte
+                    </div>
+                    <div class="finish-price">No extra cost</div>
+                    <div class="finish-description">
+                        Smooth, non-reflective finish for a sophisticated, understated look. Perfect for professional settings.
+                    </div>
+                </div>
+
+                <div class="finish-option" data-finish="spot-gloss">
+                    <div class="finish-image">
+                        <span>✨</span>
+                    </div>
+                    <div class="finish-label">
+                        <span>✨</span> Spot Gloss
+                    </div>
+                    <div class="finish-price">No extra cost</div>
+                    <div class="finish-description">
+                        Selective high-shine coating that makes your logo and key design elements pop with a premium, eye-catching effect.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantity Controls - IMPROVED FOR MOBILE -->
+            <div class="quantity-controls">
+                <div class="quantity-title">Select Quantity</div>
+                <div class="quantity-selector">
+                    <button class="quantity-btn" id="quantityDecrease">-</button>
+                    <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="100">
+                    <button class="quantity-btn" id="quantityIncrease">+</button>
+                </div>
+                <div class="quantity-presets">
+                    <button class="quantity-preset-btn" data-quantity="1">1 Card</button>
+                    <button class="quantity-preset-btn active" data-quantity="5">5 Cards</button>
+                    <button class="quantity-preset-btn" data-quantity="10">10 Cards</button>
+                    <button class="quantity-preset-btn" data-quantity="20">20 Cards</button>
+                </div>
+            </div>
+
+            <div class="finish-actions">
+                <button class="btn-cancel" id="cancelFinish">Cancel</button>
+                <button class="btn-confirm" id="confirmFinish">Add to Cart - £<span id="finishTotalPrice">65</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">£0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Item added to cart!
+    </div>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- MOBILE CLOSE BUTTON -->
+    <button class="mobile-close-btn" id="mobileCloseBtn">×</button>
+
+    <!-- STICKY NAV - PLASTIC THEME -->
+    <nav class="nav" id="mainNav">
+        <a href="/" class="logo">
+            <img src="logo.png" alt="Logo" class="logo-img">
+        </a>
+
+        <button class="hamburger" id="hamburgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-center">
+            <a href="/">Home</a>
+            <a href="/reviews">Reviews</a>
+            <a href="/metal">Metal Cards</a>
+            <a href="/wood">Wood Cards</a>
+            <a href="/plastic" class="active">Plastic Cards</a>
+
+            <a href="/stands">Stands & Keyrings</a>
+            
+        </div>
+
+        <div class="nav-right">
+            <a href="https://wa.me/447754888841" class="whatsapp-icon" target="_blank" aria-label="WhatsApp">
+                💬
+            </a>
+            <div class="icon-btn" id="cartIcon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <a href="https://wa.me/447754888841" class="whatsapp" target="_blank">
+                <span>💬</span> WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU - PLASTIC THEME -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/" class="mobile-menu-item">
+            <span>🏠</span> Home
+        </a>
+        <a href="/reviews" class="mobile-menu-item">
+            <span>⭐</span> Reviews
+        </a>
+
+        <a href="/wood" class="mobile-menu-item">
+            <span>🌳</span> Wood Cards
+        </a>
+        <a href="/metal" class="mobile-menu-item">
+            <span>⭐</span> Metal Cards
+        </a>
+        <a href="/plastic" class="mobile-menu-item active">
+            <span>🔵</span> Plastic Cards
+        </a>
+
+        <a href="/stands" class="mobile-menu-item">
+            <span>📱</span> Stands & Keyrings
+        </a>
+
+
+        <div class="menu-divider"></div>
+
+        <a href="https://wa.me/447754888841" class="whatsapp mobile-menu-item" target="_blank">
+            <span>💬</span> WhatsApp Support
+        </a>
+
+        <div class="menu-footer">
+            Premium NFC Cards & Digital Profiles
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- HERO SECTION - PLASTIC THEME -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg-blob"></div>
+            <div class="hero-bg-blob b2"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Vibrant Plastic NFC Cards</h1>
+                
+                <div class="hero-card-container">
+                    <div class="hero-card" id="heroCard">
+                        <img src="plasticp.webp" alt="Pink Plastic NFC Card">
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn btn-primary" id="browseCardsBtn">Browse Colors</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BESTSELLERS SECTION -->
+        <section class="bestsellers-section" id="bestsellers">
+            <div class="section-header">
+                <h2 class="section-title">Our Plastic Bestsellers</h2>
+                <p class="section-subtitle">Vibrant plastic NFC cards that make colorful impressions</p>
+            </div>
+
+            <div class="bestsellers-grid">
+                <!-- Blue Plastic Card -->
+                <div class="bestseller-card blue">
+                    <div class="bestseller-badge">Bestseller 🏆</div>
+                    <div class="bestseller-image">
+                        <div class="webp-container">
+                            <img src="newplasticblue.webp" alt="Blue Plastic Card" class="webp-image">
+                        </div>
+                    </div>
+                    <h3 class="bestseller-title">Blue Plastic Card</h3>
+                    <p class="bestseller-description">Professional custom-designed plastic card. Trustworthy and modern, perfect for any business looking to stand out.</p>
+                    <div class="bestseller-price">£65 <span>one-time · card + profile</span></div>
+                    <div class="bestseller-actions">
+                        <button class="btn btn-primary add-to-cart" data-name="Blue Plastic Card" data-price="65" data-image="newplasticblue.webp">🛒 Add to Cart</button>
+                        <button class="btn btn-secondary view-example">↗ Example</button>
+                    </div>
+                </div>
+
+                <!-- Purple Plastic Card -->
+                <div class="bestseller-card purple">
+                    <div class="bestseller-badge">Bestseller 🏆</div>
+                    <div class="bestseller-image">
+                        <div class="webp-container">
+                            <img src="newplasticpurple.webp" alt="Purple Plastic Card" class="webp-image">
+                        </div>
+                    </div>
+                    <h3 class="bestseller-title">Purple Plastic Card</h3>
+                    <p class="bestseller-description">Creative purple plastic card. Perfect for creative agencies, design studios, and innovative brands.</p>
+                    <div class="bestseller-price">£65 <span>one-time · card + profile</span></div>
+                    <div class="bestseller-actions">
+                        <button class="btn btn-primary add-to-cart" data-name="Purple Plastic Card" data-price="65" data-image="newplasticpurple.webp">🛒 Add to Cart</button>
+                        <button class="btn btn-secondary view-example">↗ Example</button>
+                    </div>
+                </div>
+
+                <!-- Black Plastic Card -->
+                <div class="bestseller-card black">
+                    <div class="bestseller-badge">Bestseller 🏆</div>
+                    <div class="bestseller-image">
+                        <div class="webp-container">
+                            <img src="newplasticblack.webp" alt="Black Plastic Card" class="webp-image">
+                        </div>
+                    </div>
+                    <h3 class="bestseller-title">Black Plastic Card</h3>
+                    <p class="bestseller-description">Classic black plastic card. Elegant and professional, ideal for any industry or personal branding.</p>
+                    <div class="bestseller-price">£65 <span>one-time · card + profile</span></div>
+                    <div class="bestseller-actions">
+                        <button class="btn btn-primary add-to-cart" data-name="Black Plastic Card" data-price="65" data-image="newplasticblack.webp">🛒 Add to Cart</button>
+                        <button class="btn btn-secondary view-example">↗ Example</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAROUSEL SECTION - 11 PLASTIC COLORS -->
+        <section class="carousel-section" id="carousel">
+            <div class="carousel-container">
+                <div class="section-header">
+                    <h2 class="section-title">All Plastic Colors</h2>
+                    <p class="section-subtitle">Choose from 11 vibrant plastic colors</p>
+                </div>
+
+                <div class="plastic-carousel-wrapper">
+                    <button class="carousel-nav prev" id="carouselPrev">‹</button>
+
+                    <div class="plastic-carousel-track" id="carouselTrack">
+                        <!-- Pink -->
+                        <div class="plastic-carousel-card pink" data-plastic="pink">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticpink.webp" alt="Pink Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Pink Plastic Card</h3>
+                            <p class="plastic-carousel-description">Feminine pink plastic card. Ideal for beauty brands, fashion, and brands targeting female audiences.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Pink Plastic Card" data-price="65" data-image="newplasticpink.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Purple -->
+                        <div class="plastic-carousel-card purple" data-plastic="purple">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticpurple.webp" alt="Purple Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Purple Plastic Card</h3>
+                            <p class="plastic-carousel-description">Creative purple plastic card. Perfect for design studios, beauty brands, and innovative startups.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Purple Plastic Card" data-price="65" data-image="newplasticpurple.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Yellow -->
+                        <div class="plastic-carousel-card yellow" data-plastic="yellow">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticyellow.webp" alt="Yellow Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Yellow Plastic Card</h3>
+                            <p class="plastic-carousel-description">Bright yellow plastic card. Great for creative agencies, children's brands, and attention-grabbing marketing.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Yellow Plastic Card" data-price="65" data-image="newplasticyellow.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Red -->
+                        <div class="plastic-carousel-card red" data-plastic="red">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticred.webp" alt="Red Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Red Plastic Card</h3>
+                            <p class="plastic-carousel-description">Bold red plastic card. Great for entertainment, food & beverage, and brands wanting to make a statement.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Red Plastic Card" data-price="65" data-image="newplasticred.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Blue -->
+                        <div class="plastic-carousel-card blue" data-plastic="blue">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticblue.webp" alt="Blue Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Blue Plastic Card</h3>
+                            <p class="plastic-carousel-description">Trustworthy blue plastic card. Ideal for professional services, tech companies, and corporate brands.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Blue Plastic Card" data-price="65" data-image="newplasticblue.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Green -->
+                        <div class="plastic-carousel-card green" data-plastic="green">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticgreen.webp" alt="Green Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Green Plastic Card</h3>
+                            <p class="plastic-carousel-description">Natural green plastic card. Perfect for eco-friendly brands, health services, and organic products.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Green Plastic Card" data-price="65" data-image="newplasticgreen.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Orange -->
+                        <div class="plastic-carousel-card orange" data-plastic="orange">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticorange.webp" alt="Orange Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Orange Plastic Card</h3>
+                            <p class="plastic-carousel-description">Energetic orange plastic card. Perfect for fitness brands, startups, and companies wanting to show creativity.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Orange Plastic Card" data-price="65" data-image="newplasticorange.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Gold -->
+                        <div class="plastic-carousel-card gold" data-plastic="gold">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticgold.webp" alt="Gold Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Gold Plastic Card</h3>
+                            <p class="plastic-carousel-description">Luxurious gold plastic card. Ideal for premium brands, jewelry, and high-end services.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Gold Plastic Card" data-price="65" data-image="newplasticgold.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Silver -->
+                        <div class="plastic-carousel-card silver" data-plastic="silver">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticsilver.webp" alt="Silver Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Silver Plastic Card</h3>
+                            <p class="plastic-carousel-description">Metallic silver plastic card. Perfect for luxury brands, automotive, and premium technology products.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Silver Plastic Card" data-price="65" data-image="newplasticsilver.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- White -->
+                        <div class="plastic-carousel-card white" data-plastic="white">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticwhite.webp" alt="White Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">White Plastic Card</h3>
+                            <p class="plastic-carousel-description">Clean white plastic card. Perfect for minimalist brands, medical services, and modern design studios.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="White Plastic Card" data-price="65" data-image="newplasticwhite.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <!-- Black -->
+                        <div class="plastic-carousel-card black" data-plastic="black">
+                            <div class="plastic-carousel-image">
+                                <img src="newplasticblack.webp" alt="Black Plastic Card">
+                            </div>
+                            <h3 class="plastic-carousel-title">Black Plastic Card</h3>
+                            <p class="plastic-carousel-description">Classic and professional black plastic card. Perfect for any industry wanting an elegant, timeless look.</p>
+                            <div class="plastic-carousel-price">£65 <span>one-time · card + profile</span></div>
+                            <div class="plastic-carousel-actions">
+                                <button class="btn btn-primary add-to-cart-carousel" data-name="Black Plastic Card" data-price="65" data-image="newplasticblack.webp">🛒 Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-nav next" id="carouselNext">›</button>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- Dots will be added dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOM LOGO SECTION - OPTIMIZED FOR MOBILE -->
+        <section class="custom-logo-section" id="custom-logo">
+            <div class="custom-logo-content">
+                <div class="section-header">
+                    <h2 class="section-title">See It With Your Logo</h2>
+                    <p class="section-subtitle">Upload your logo and see how it looks on different plastic cards</p>
+                </div>
+
+                <!-- MOBILE-OPTIMIZED SINGLE COLUMN LAYOUT -->
+                <div class="logo-builder-container">
+                    <!-- Preview Card - Now on Top with Plastic Colors directly below -->
+                    <div class="preview-container">
+                        <div class="preview-header">
+                            <div class="preview-title">Live Preview</div>
+                            <div class="card-counter" id="cardCounter">Blue</div>
+                        </div>
+                        
+                        <div class="preview-card-wrapper">
+                            <div class="preview-card" id="previewCard">
+                                <div class="preview-card-inner" id="previewCardInner">
+                                    <div class="preview-placeholder" id="previewPlaceholder">
+                                        <div class="placeholder-icon">📁</div>
+                                        <div class="placeholder-text">Click to upload your logo</div>
+                                        <div class="placeholder-subtext">PNG, JPG up to 10MB</div>
+                                    </div>
+                                    <img class="preview-logo" id="previewLogo" alt="Your Logo">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- PLASTIC COLOR SELECTION - NOW DIRECTLY BELOW THE CARD -->
+                        <div class="plastic-colors-section">
+                            <div class="plastic-colors-title">Choose Plastic Color</div>
+                            <div class="plastic-colors-grid">
+                                <div class="plastic-color-option" data-color="black" style="background: var(--black-plastic-bg);">
+                                    <div class="color-label">Black</div>
+                                </div>
+                                <div class="plastic-color-option selected" data-color="blue" style="background: var(--blue-plastic-bg);">
+                                    <div class="color-label">Blue</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="purple" style="background: var(--purple-plastic-bg);">
+                                    <div class="color-label">Purple</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="red" style="background: var(--red-plastic-bg);">
+                                    <div class="color-label">Red</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="green" style="background: var(--green-plastic-bg);">
+                                    <div class="color-label">Green</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="yellow" style="background: var(--yellow-plastic-bg);">
+                                    <div class="color-label">Yellow</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="orange" style="background: var(--orange-plastic-bg);">
+                                    <div class="color-label">Orange</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="pink" style="background: var(--pink-plastic-bg);">
+                                    <div class="color-label">Pink</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="white" style="background: var(--white-plastic-bg);">
+                                    <div class="color-label">White</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="silver" style="background: var(--silver-plastic-bg);">
+                                    <div class="color-label">Silver</div>
+                                </div>
+                                <div class="plastic-color-option" data-color="gold" style="background: var(--gold-plastic-bg);">
+                                    <div class="color-label">Gold</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-details">
+                            <div class="selected-card-info">
+                                <div class="card-name" id="selectedCardName">Blue Plastic Card</div>
+                                <div class="finish-type" id="selectedFinishType">Matte</div>
+                            </div>
+                            <div class="preview-price">£65</div>
+                        </div>
+                        
+                        <button class="clear-card-btn" id="clearCardBtn">
+                            <span>🗑️</span> Clear Card Preview
+                        </button>
+                        
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Selection Options - Now in Single Column Below -->
+                    <div class="selection-options">
+                        <!-- Finish Selection -->
+                        <div class="finish-section">
+                            <div class="finish-title">Choose Finish</div>
+                            <div class="finish-options">
+                                <div class="finish-option selected" data-finish="matte">
+                                    <div class="finish-icon">🔳</div>
+                                    <div class="finish-name">Matte</div>
+                                    <div class="finish-price">No extra cost</div>
+                                </div>
+                                <div class="finish-option" data-finish="spot-gloss">
+                                    <div class="finish-icon">✨</div>
+                                    <div class="finish-name">Spot Gloss</div>
+                                    <div class="finish-price">No extra cost</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logo Upload -->
+                        <div class="logo-upload-section">
+                            <div class="logo-upload-title">Upload Your Logo</div>
+                            <div class="upload-container">
+                                <div class="upload-area" id="uploadArea">
+                                    <div class="upload-icon">📁</div>
+                                    <div class="upload-text">Click to upload your logo</div>
+                                    <div class="upload-subtext">Choose from camera roll or take a photo</div>
+                                    <div class="upload-subtext">PNG, JPG up to 10MB</div>
+                                    <div class="upload-hint">On mobile: Tap to choose from gallery or camera</div>
+                                </div>
+                                
+                                <input type="file" id="logoFileInput" accept="image/*">
+                                
+                                <div class="upload-actions">
+                                    <button class="upload-btn" id="uploadLogoBtn">
+                                        <span>📁</span> Upload Logo
+                                    </button>
+                                    <button class="clear-logo-btn" id="clearLogoBtn" disabled>
+                                        <span>🗑️</span> Clear Logo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logo Size Controls -->
+                        <div class="logo-size-section">
+                            <div class="logo-size-title">Adjust Logo Size</div>
+                            <div class="logo-size-controls">
+                                <div class="size-slider-container">
+                                    <input type="range" min="20" max="100" value="70" class="size-slider" id="logoSizeSlider">
+                                </div>
+                                <div class="size-value" id="logoSizeValue">70%</div>
+                                <div class="size-presets">
+                                    <button class="size-preset-btn" data-size="50">Small</button>
+                                    <button class="size-preset-btn active" data-size="70">Medium</button>
+                                    <button class="size-preset-btn" data-size="90">Large</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatsapp-help">
+                    <h3 style="margin-bottom: 15px; font-size: 1.2rem;">Need help with your logo?</h3>
+                    <p style="margin-bottom: 20px; color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">
+                        Send us your logo on WhatsApp and we'll create a custom mockup for you
+                    </p>
+                    <a href="https://wa.me/447754888841" class="btn whatsapp" target="_blank" style="background: linear-gradient(135deg, #25d366, #128c7e); padding: 14px 24px; font-size: 0.95rem;">
+                        <span>📞</span> Send Logo on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- WHY CHOOSE PLASTIC SECTION -->
+        <section class="why-choose-section" id="why-choose">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Plastic?</h2>
+                <p class="section-subtitle">Experience versatility with vibrant plastic NFC cards</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎨</div>
+                    <h3 class="benefit-title">12 Vibrant Colors</h3>
+                    <p class="benefit-description">
+                        Choose from 12 vibrant colors to perfectly match your brand. From classic black to eye-catching pink, find the perfect color for your business.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3 class="benefit-title">Durable & Lightweight</h3>
+                    <p class="benefit-description">
+                        Scratch-resistant and waterproof plastic cards that are lightweight yet durable, perfect for everyday use and easy carrying.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3 class="benefit-title">Cost-Effective</h3>
+                    <p class="benefit-description">
+                        Get premium NFC functionality at an affordable price of only £65. Plastic cards offer excellent value while maintaining high quality and professional appearance.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section class="testimonials-section" id="testimonials">
+            <div class="section-header">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">Don't just take our word for it. Here's what our customers have to say.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        "The blue plastic cards were perfect for our tech startup! The glossy finish looks professional and the NFC functionality works flawlessly every time."
+                    </div>
+                    <div class="testimonial-author">Sarah Johnson</div>
+                    <div class="testimonial-role">Tech Startup Founder, London</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        "We chose pink plastic cards for our beauty brand launch. They matched our branding perfectly and were a huge hit at our industry event."
+                    </div>
+                    <div class="testimonial-author">Mia Rodriguez</div>
+                    <div class="testimonial-role">Beauty Brand Owner, Manchester</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        "The durability of these plastic cards is impressive! As a real estate agent, I hand out dozens of cards weekly. After 6 months, they still look brand new."
+                    </div>
+                    <div class="testimonial-author">James Wilson</div>
+                    <div class="testimonial-role">Real Estate Agent, Birmingham</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Variables for finish selection
+        let selectedPlastic = 'Blue';
+        let selectedFinish = null;
+        let finishModal = document.getElementById('finishModal');
+        let uploadedLogoGlobal = null;
+        let logoSize = 70; // Default logo size percentage
+        let currentFinishData = null; // Store data for finish modal
+        let finishQuantity = 1; // Default quantity for finish modal
+        let currentCarouselBackground = 'var(--carousel-pink-bg)';
+        
+        // Carousel variables
+        let isCarouselCircular = true; // Enable circular scrolling
+        let carouselStartX = 0;
+        let carouselCurrentX = 0;
+        let isDragging = false;
+        let dragThreshold = 50; // Minimum drag distance to trigger slide change
+
+        // SIMPLE MOBILE MENU - FIXED
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const nav = document.getElementById('mainNav');
+        let isMenuOpen = false;
+
+        // Toggle mobile menu - SIMPLE VERSION
+        function toggleMobileMenu() {
+            isMenuOpen = !isMenuOpen;
+
+            if (isMenuOpen) {
+                // Open menu
+                hamburgerBtn.classList.add('active');
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                mobileCloseBtn.classList.add('show');
+                document.body.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            } else {
+                // Close menu
+                hamburgerBtn.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileCloseBtn.classList.remove('show');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            if (!isMenuOpen) return;
+            
+            hamburgerBtn.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            mobileCloseBtn.classList.remove('show');
+            document.body.classList.remove('menu-open');
+            document.body.style.overflow = '';
+            isMenuOpen = false;
+        }
+
+        // Event listeners
+        hamburgerBtn.addEventListener('click', toggleMobileMenu);
+        mobileCloseBtn.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close menu when clicking menu links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // If it's an external link (like WhatsApp), don't prevent default
+                if (link.getAttribute('target') === '_blank' || link.getAttribute('href').includes('wa.me')) {
+                    return;
+                }
+                
+                // For all other links, close the menu
+                closeMobileMenu();
+                
+                // Check if it's a hash link on same page
+                if (link.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    setTimeout(() => {
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            const navHeight = nav.offsetHeight;
+                            const targetPosition = target.offsetTop - navHeight;
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }, 300);
+                }
+            });
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024 && isMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+
+        // Sticky Navigation
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+// cart.js - Complete cart functionality for exposureboost.com
+
+// COMPREHENSIVE IMAGE MAPPING FOR ALL CARD TYPES
+const cardImageMap = {
+    // ========== WOOD CARDS ==========
+    'Walnut Wood Card': 'newwalnut.webp',
+    'Walnut': 'newwalnut.webp',
+    'Oak Wood Card': 'newoak.webp',
+    'Oak': 'newoak.webp',
+    'Sapele Wood Card': 'newsapele.webp',
+    'Sapele': 'newsapele.webp',
+    'Black Bamboo Card': 'newblackbamboo.webp',
+    'Black Bamboo': 'newblackbamboo.webp',
+    'Bamboo Wood Card': 'newbamboo.webp',
+    'Bamboo': 'newbamboo.webp',
+    'Maple Wood Card': 'newmaple.webp',
+    'Maple': 'newmaple.webp',
+    'Cherry Wood Card': 'newcherry.webp',
+    'Cherry': 'newcherry.webp',
+    
+    // ========== METAL CARDS - USING CORRECT FILENAMES ==========
+    'Gold Metal Card': 'goldmetal.webp',
+    'Gold': 'goldmetal.webp',
+    'Silver Metal Card': 'silver.webp',
+    'Silver': 'silver.webp',
+    'Rose Gold Metal Card': 'rosegold.webp',
+    'Rose Gold': 'rosegold.webp',
+    'Black Metal Card': 'newblack.webp',     // This is correct - black is "newblack.webp"
+    'Black Metal': 'newblack.webp',
+    'Blue Metal Card': 'newblue.webp',       // Blue is "newblue.webp"
+    'Blue Metal': 'newblue.webp',
+    'Green Metal Card': 'newgreen.webp',     // Green is "newgreen.webp"
+    'Green Metal': 'newgreen.webp',
+    'Purple Metal Card': 'newpurple.webp',   // Purple is "newpurple.webp"
+    'Purple Metal': 'newpurple.webp',
+    'White Metal Card': 'newwhite.webp',     // White is "newwhite.webp"
+    'White Metal': 'newwhite.webp',
+    
+    // ========== PLASTIC CARDS - ALL COLORS ==========
+    'Black Plastic Card': 'newplasticblack.webp',
+    'Black Plastic': 'newplasticblack.webp',
+    'Blue Plastic Card': 'newplasticblue.webp',
+    'Blue Plastic': 'newplasticblue.webp',
+    'Gold Plastic Card': 'newplasticgold.webp',
+    'Gold Plastic': 'newplasticgold.webp',
+    'Green Plastic Card': 'newplasticgreen.webp',
+    'Green Plastic': 'newplasticgreen.webp',
+    'Orange Plastic Card': 'newplasticorange.webp',
+    'Orange Plastic': 'newplasticorange.webp',
+    'Pink Plastic Card': 'newplasticpink.webp',
+    'Pink Plastic': 'newplasticpink.webp',
+    'Purple Plastic Card': 'newplasticpurple.webp',
+    'Purple Plastic': 'newplasticpurple.webp',
+    'Red Plastic Card': 'newplasticred.webp',
+    'Red Plastic': 'newplasticred.webp',
+    'Silver Plastic Card': 'newplasticsilver.webp',
+    'Silver Plastic': 'newplasticsilver.webp',
+    'White Plastic Card': 'newplasticwhite.webp',
+    'White Plastic': 'newplasticwhite.webp',
+    'Yellow Plastic Card': 'newplasticyellow.webp',
+    'Yellow Plastic': 'newplasticyellow.webp',
+    
+    // ========== CUSTOM CARDS ==========
+    'Custom Card': 'newcustom.webp',
+    'Custom': 'newcustom.webp',
+    
+    // ========== STANDS ==========
+    'Card Stand': 'heropic.webp',
+    'Display Stand': 'heropic.webp',
+    'Wooden Stand': 'heropic.webp',
+    'Acrylic Stand': 'heropic.webp',
+    'Stand': 'heropic.webp'
+};
+
+// Fallback function to find image by ANY partial name match
+function findImageByPartialName(name) {
+    name = name.toLowerCase().trim();
+    
+    // WOOD CARDS
+    if (name.includes('walnut')) return 'newwalnut.webp';
+    if (name.includes('oak')) return 'newoak.webp';
+    if (name.includes('sapele')) return 'newsapele.webp';
+    if (name.includes('black bamboo')) return 'newblackbamboo.webp';
+    if (name.includes('bamboo') && !name.includes('black')) return 'newbamboo.webp';
+    if (name.includes('maple')) return 'newmaple.webp';
+    if (name.includes('cherry')) return 'newcherry.webp';
+    
+    // METAL CARDS - USING CORRECT FILENAMES
+    if (name.includes('rose gold')) return 'rosegold.webp';
+    if (name.includes('gold') && !name.includes('rose')) return 'goldmetal.webp';
+    if (name.includes('silver')) return 'silver.webp';
+    if (name.includes('black metal') || (name.includes('black') && name.includes('metal'))) return 'newblack.webp';
+    if (name.includes('blue metal') || (name.includes('blue') && name.includes('metal'))) return 'newblue.webp';
+    if (name.includes('green metal') || (name.includes('green') && name.includes('metal'))) return 'newgreen.webp';
+    if (name.includes('purple metal') || (name.includes('purple') && name.includes('metal'))) return 'newpurple.webp';
+    if (name.includes('white metal') || (name.includes('white') && name.includes('metal'))) return 'newwhite.webp';
+    
+    // PLASTIC CARDS - ALL COLORS
+    if (name.includes('plastic')) {
+        if (name.includes('black')) return 'newplasticblack.webp';
+        if (name.includes('blue')) return 'newplasticblue.webp';
+        if (name.includes('gold')) return 'newplasticgold.webp';
+        if (name.includes('green')) return 'newplasticgreen.webp';
+        if (name.includes('orange')) return 'newplasticorange.webp';
+        if (name.includes('pink')) return 'newplasticpink.webp';
+        if (name.includes('purple')) return 'newplasticpurple.webp';
+        if (name.includes('red')) return 'newplasticred.webp';
+        if (name.includes('silver')) return 'newplasticsilver.webp';
+        if (name.includes('white')) return 'newplasticwhite.webp';
+        if (name.includes('yellow')) return 'newplasticyellow.webp';
+        return 'plasticpic.webp';
+    }
+    
+    // CUSTOM CARDS
+    if (name.includes('custom')) return 'newcustom.webp';
+    
+    // STANDS
+    if (name.includes('stand')) return 'heropic.webp';
+    
+    // Check for single color matches (for metal cards)
+    if (name === 'gold' || name.includes('gold card')) return 'goldmetal.webp';
+    if (name === 'silver' || name.includes('silver card')) return 'silver.webp';
+    if (name === 'rose gold' || name.includes('rose gold card')) return 'rosegold.webp';
+    if (name === 'black' || name.includes('black card')) return 'newblack.webp';
+    if (name === 'blue' || name.includes('blue card')) return 'newblue.webp';
+    if (name === 'green' || name.includes('green card')) return 'newgreen.webp';
+    if (name === 'purple' || name.includes('purple card')) return 'newpurple.webp';
+    if (name === 'white' || name.includes('white card')) return 'newwhite.webp';
+    
+    console.log('No image found for:', name);
+    return 'logo.png';
+}
+
+// Cart functionality
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Update cart display
+function updateCart() {
+    const cartCount = document.getElementById('cartCount');
+    if (cartCount) {
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCartItems();
+}
+
+// Render cart items in modal with correct images for ALL card types
+function renderCartItems() {
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    
+    if (!cartItems || !cartTotal) return;
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart"><p>Your cart is empty</p><button class="btn-primary" onclick="closeCartModal()">Continue Shopping</button></div>';
+        cartTotal.textContent = '£0';
+        return;
+    }
+
+    let itemsHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        
+        // Get image - first try stored img, then exact match, then partial match
+        let imgSrc = item.img;
+        
+        if (!imgSrc || imgSrc === 'undefined' || imgSrc === 'null' || imgSrc === '') {
+            // Try exact match first
+            imgSrc = cardImageMap[item.name];
+            
+            // If no exact match, try partial match
+            if (!imgSrc) {
+                imgSrc = findImageByPartialName(item.name);
+            }
+        }
+        
+        // Final fallback
+        if (!imgSrc || imgSrc === 'undefined' || imgSrc === 'null' || imgSrc === '') {
+            imgSrc = 'logo.png';
+        }
+        
+        itemsHTML += `
+            <div class="cart-item">
+                <img src="${imgSrc}" alt="${item.name}" 
+                     onerror="this.onerror=null; this.src='logo.png';"
+                     style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover; background: linear-gradient(135deg, #B76E3D, #8B4513);">
+                <div class="cart-item-details">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">£${item.price} × ${item.quantity}</div>
+                </div>
+                <button class="remove-item" onclick="removeFromCart(${index})">×</button>
+            </div>
+        `;
+    });
+
+    cartItems.innerHTML = itemsHTML;
+    cartTotal.textContent = `£${total}`;
+}
+
+// Add to cart function - enhanced for ALL card types
+function addToCart(name, price, quantity = 1, img = null) {
+    console.log('Adding to cart:', { name, price, quantity, img }); // Debug log
+    
+    // Determine image if not provided or invalid
+    if (!img || img === 'undefined' || img === 'null' || img === '') {
+        // Try exact match from map
+        img = cardImageMap[name];
+        
+        // If no exact match, try partial match
+        if (!img) {
+            img = findImageByPartialName(name);
+        }
+    }
+    
+    // Final fallback
+    if (!img || img === 'undefined' || img === 'null' || img === '') {
+        img = 'logo.png';
+    }
+    
+    console.log('Using image:', img); // Debug log
+
+    const existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity += quantity;
+        // Update image if it was missing
+        if (!existingItem.img || existingItem.img === 'undefined' || existingItem.img === 'null' || existingItem.img === '') {
+            existingItem.img = img;
+        }
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: quantity,
+            img: img
+        });
+    }
+
+    updateCart();
+    showNotification(`${name} (${quantity}×) added to cart!`);
+}
+
+// Remove from cart
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+// Show notification
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    if (!notification) return;
+    
+    notification.textContent = message;
+    notification.classList.add('show');
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+// Open cart modal
+function openCartModal() {
+    const cartModal = document.getElementById('cartModal');
+    if (!cartModal) return;
+    
+    cartModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Close mobile menu if open
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu && mobileMenu.classList.contains('active')) {
+        if (typeof closeMobileMenu === 'function') {
+            closeMobileMenu();
+        }
+    }
+}
+
+// Close cart modal
+function closeCartModal() {
+    const cartModal = document.getElementById('cartModal');
+    if (!cartModal) return;
+    
+    cartModal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Checkout functionality - WhatsApp integration
+function checkout() {
+    if (cart.length === 0) {
+        showNotification('Your cart is empty!');
+        return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    // Format WhatsApp message
+    let message = "Hello! I'd like to place an order for the following items:\n\n";
+    
+    cart.forEach(item => {
+        message += `• ${item.name} × ${item.quantity} - £${item.price * item.quantity}\n`;
+    });
+    
+    message += `\nTotal: £${total}\n\n`;
+    message += "Please let me know the next steps to complete my order.";
+    
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(message);
+    
+    // Create WhatsApp URL with your number
+    const whatsappUrl = `https://wa.me/447754888841?text=${encodedMessage}`;
+    
+    // Open WhatsApp
+    window.open(whatsappUrl, '_blank');
+}
+
+// Initialize cart on all pages
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Cart.js initialized'); // Debug log
+    
+    // Update cart count on page load
+    updateCart();
+    
+    // Setup cart icon click
+    const cartIcon = document.getElementById('cartIcon');
+    if (cartIcon) {
+        cartIcon.addEventListener('click', openCartModal);
+    }
+    
+    // Setup close cart button
+    const closeCart = document.getElementById('closeCart');
+    if (closeCart) {
+        closeCart.addEventListener('click', closeCartModal);
+    }
+    
+    // Setup checkout button
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', checkout);
+    }
+    
+    // Close modal when clicking outside
+    const cartModal = document.getElementById('cartModal');
+    if (cartModal) {
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                closeCartModal();
+            }
+        });
+    }
+    
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart, .add-to-cart-carousel, [data-name][data-price]').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const btn = e.currentTarget;
+            const name = btn.dataset.name;
+            const price = parseInt(btn.dataset.price);
+            const img = btn.dataset.img;
+            addToCart(name, price, 1, img);
+        });
+    });
+});
+
+// Make functions globally available
+window.addToCart = addToCart;
+window.removeFromCart = removeFromCart;
+window.closeCartModal = closeCartModal;
+window.openCartModal = openCartModal;
+window.checkout = checkout;
+        // CUSTOM LOGO BUILDER
+        const plasticColorOptions = document.querySelectorAll('.plastic-color-option');
+        const customFinishOptions = document.querySelectorAll('.finish-option');
+        const uploadArea = document.getElementById('uploadArea');
+        const logoFileInput = document.getElementById('logoFileInput');
+        const uploadLogoBtn = document.getElementById('uploadLogoBtn');
+        const clearLogoBtn = document.getElementById('clearLogoBtn');
+        const previewLogo = document.getElementById('previewLogo');
+        const previewPlaceholder = document.getElementById('previewPlaceholder');
+        const previewCardInner = document.getElementById('previewCardInner');
+        const previewCard = document.getElementById('previewCard');
+        const cardCounter = document.getElementById('cardCounter');
+        const selectedCardName = document.getElementById('selectedCardName');
+        const selectedFinishType = document.getElementById('selectedFinishType');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const clearCardBtn = document.getElementById('clearCardBtn');
+        const heroCard = document.getElementById('heroCard');
+        const logoSizeSlider = document.getElementById('logoSizeSlider');
+        const logoSizeValue = document.getElementById('logoSizeValue');
+        const sizePresetBtns = document.querySelectorAll('.size-preset-btn');
+
+        // Plastic type mapping
+        const plasticTypeMap = {
+            'pink': 'Pink Plastic Card',
+            'purple': 'Purple Plastic Card',
+            'yellow': 'Yellow Plastic Card',
+            'red': 'Red Plastic Card',
+            'blue': 'Blue Plastic Card',
+            'green': 'Green Plastic Card',
+            'orange': 'Orange Plastic Card',
+            'gold': 'Gold Plastic Card',
+            'silver': 'Silver Plastic Card',
+            'white': 'White Plastic Card',
+            'black': 'Black Plastic Card'
+        };
+
+        // Image mapping
+        const plasticImageMap = {
+            'pink': 'newplasticpink.webp',
+            'purple': 'newplasticpurple.webp',
+            'yellow': 'newplasticyellow.webp',
+            'red': 'newplasticred.webp',
+            'blue': 'newplasticblue.webp',
+            'green': 'newplasticgreen.webp',
+            'orange': 'newplasticorange.webp',
+            'gold': 'newplasticgold.webp',
+            'silver': 'newplasticsilver.webp',
+            'white': 'newplasticwhite.webp',
+            'black': 'newplasticblack.webp'
+        };
+
+        // Finish type mapping
+        const finishTypeMap = {
+            'matte': 'Matte',
+            'spot-gloss': 'Spot Gloss'
+        };
+
+        // Background mapping
+        const plasticBackgroundMap = {
+            'pink': 'var(--pink-plastic-bg)',
+            'purple': 'var(--purple-plastic-bg)',
+            'yellow': 'var(--yellow-plastic-bg)',
+            'red': 'var(--red-plastic-bg)',
+            'blue': 'var(--blue-plastic-bg)',
+            'green': 'var(--green-plastic-bg)',
+            'orange': 'var(--orange-plastic-bg)',
+            'gold': 'var(--gold-plastic-bg)',
+            'silver': 'var(--silver-plastic-bg)',
+            'white': 'var(--white-plastic-bg)',
+            'black': 'var(--black-plastic-bg)'
+        };
+
+        // Carousel background mapping
+        const carouselBackgroundMap = {
+            'pink': 'var(--carousel-pink-bg)',
+            'purple': 'var(--carousel-purple-bg)',
+            'yellow': 'var(--carousel-yellow-bg)',
+            'red': 'var(--carousel-red-bg)',
+            'blue': 'var(--carousel-blue-bg)',
+            'green': 'var(--carousel-green-bg)',
+            'orange': 'var(--carousel-orange-bg)',
+            'gold': 'var(--carousel-gold-bg)',
+            'silver': 'var(--carousel-silver-bg)',
+            'white': 'var(--carousel-white-bg)',
+            'black': 'var(--carousel-black-bg)'
+        };
+
+        let selectedPlasticColor = 'blue';
+        let selectedFinishTypeValue = 'matte';
+
+        // Initialize custom logo builder
+        function initCustomLogoBuilder() {
+            updatePreview();
+        }
+
+        // Update preview
+        function updatePreview() {
+            // Update card background
+            previewCardInner.style.background = plasticBackgroundMap[selectedPlasticColor];
+            
+            // Update text
+            selectedCardName.textContent = plasticTypeMap[selectedPlasticColor];
+            selectedFinishType.textContent = finishTypeMap[selectedFinishTypeValue];
+            
+            // Update counter
+            cardCounter.textContent = plasticTypeMap[selectedPlasticColor].split(' ')[0];
+            
+            // Update hero card image
+            if (heroCard) {
+                const heroImg = heroCard.querySelector('img');
+                if (heroImg) {
+                    heroImg.src = plasticImageMap[selectedPlasticColor] || 'newplasticpink.webp';
+                    heroImg.alt = plasticTypeMap[selectedPlasticColor] + ' - Click to upload logo';
+                }
+            }
+            
+            // Show/hide logo and update size
+            if (uploadedLogoGlobal) {
+                previewLogo.src = uploadedLogoGlobal;
+                previewLogo.classList.add('visible');
+                previewLogo.style.transform = `scale(${logoSize / 100})`;
+                previewPlaceholder.style.display = 'none';
+                clearCardBtn.disabled = false;
+            } else {
+                previewLogo.classList.remove('visible');
+                previewPlaceholder.style.display = 'flex';
+                clearCardBtn.disabled = true;
+            }
+        }
+
+        // Handle logo upload
+        function handleLogoUpload(file) {
+            // Validate file type
+            if (!file.type.match('image.*')) {
+                showNotification('Please select an image file (JPG, PNG, GIF, etc.)');
+                return;
+            }
+
+            // Validate file size (max 10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                showNotification('File is too large. Maximum size is 10MB.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Update preview
+                uploadedLogoGlobal = e.target.result;
+                previewLogo.src = uploadedLogoGlobal;
+                
+                // Update preview display
+                previewLogo.classList.add('visible');
+                previewLogo.style.transform = `scale(${logoSize / 100})`;
+                previewPlaceholder.style.display = 'none';
+                
+                // Enable clear buttons
+                clearLogoBtn.disabled = false;
+                clearCardBtn.disabled = false;
+                
+                showNotification('Logo uploaded successfully!');
+            };
+            reader.onerror = function() {
+                showNotification('Error reading file. Please try again.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Handle plastic color selection
+        plasticColorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                plasticColorOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Update selected color
+                selectedPlasticColor = option.dataset.color;
+                
+                // Update preview
+                updatePreview();
+                
+                // Visual feedback
+                option.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    option.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Handle finish selection
+        customFinishOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                customFinishOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Update selected finish
+                selectedFinishTypeValue = option.dataset.finish;
+                
+                // Update preview
+                updatePreview();
+                
+                // Visual feedback
+                option.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    option.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Click on upload area
+        uploadArea.addEventListener('click', () => {
+            if (!uploadedLogoGlobal) {
+                logoFileInput.click();
+            }
+        });
+
+        // Click on upload button
+        uploadLogoBtn.addEventListener('click', () => {
+            logoFileInput.click();
+        });
+
+        // File input change
+        logoFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleLogoUpload(e.target.files[0]);
+            }
+        });
+
+        // Clear logo button
+        clearLogoBtn.addEventListener('click', () => {
+            previewLogo.src = '';
+            uploadedLogoGlobal = null;
+            previewLogo.classList.remove('visible');
+            previewPlaceholder.style.display = 'flex';
+            logoFileInput.value = '';
+            clearLogoBtn.disabled = true;
+            clearCardBtn.disabled = true;
+            
+            showNotification('Logo cleared');
+        });
+
+        // Clear card button
+        clearCardBtn.addEventListener('click', () => {
+            // Reset to default blue card
+            plasticColorOptions.forEach(opt => opt.classList.remove('selected'));
+            document.querySelector('.plastic-color-option[data-color="blue"]').classList.add('selected');
+            selectedPlasticColor = 'blue';
+            
+            customFinishOptions.forEach(opt => opt.classList.remove('selected'));
+            document.querySelector('.finish-option[data-finish="matte"]').classList.add('selected');
+            selectedFinishTypeValue = 'matte';
+            
+            // Clear logo if uploaded
+            if (uploadedLogoGlobal) {
+                previewLogo.src = '';
+                uploadedLogoGlobal = null;
+                previewLogo.classList.remove('visible');
+                previewPlaceholder.style.display = 'flex';
+                logoFileInput.value = '';
+                clearLogoBtn.disabled = true;
+                clearCardBtn.disabled = true;
+            }
+            
+            // Reset logo size
+            logoSize = 70;
+            logoSizeSlider.value = 70;
+            logoSizeValue.textContent = '70%';
+            sizePresetBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.size-preset-btn[data-size="70"]').classList.add('active');
+            
+            updatePreview();
+            showNotification('Card reset to default');
+        });
+
+        // Add to cart from preview
+        addToCartBtn.addEventListener('click', () => {
+            const cardName = plasticTypeMap[selectedPlasticColor];
+            const finishType = finishTypeMap[selectedFinishTypeValue];
+            const itemName = `${cardName} (${finishType})`;
+            const image = plasticImageMap[selectedPlasticColor];
+            
+            openFinishModal(cardName, 65, image);
+        });
+
+        // Logo size slider
+        logoSizeSlider.addEventListener('input', () => {
+            logoSize = parseInt(logoSizeSlider.value);
+            logoSizeValue.textContent = `${logoSize}%`;
+            
+            // Update size preset buttons
+            sizePresetBtns.forEach(btn => btn.classList.remove('active'));
+            
+            // Find closest preset
+            const presets = [50, 70, 90];
+            const closest = presets.reduce((prev, curr) => {
+                return Math.abs(curr - logoSize) < Math.abs(prev - logoSize) ? curr : prev;
+            });
+            
+            document.querySelector(`.size-preset-btn[data-size="${closest}"]`).classList.add('active');
+            
+            // Update logo size if uploaded
+            if (uploadedLogoGlobal) {
+                previewLogo.style.transform = `scale(${logoSize / 100})`;
+            }
+        });
+
+        // Size preset buttons
+        sizePresetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const size = parseInt(btn.dataset.size);
+                logoSize = size;
+                logoSizeSlider.value = size;
+                logoSizeValue.textContent = `${size}%`;
+                
+                // Update active state
+                sizePresetBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update logo size if uploaded
+                if (uploadedLogoGlobal) {
+                    previewLogo.style.transform = `scale(${logoSize / 100})`;
+                }
+            });
+        });
+
+        // Click on card to upload logo
+        previewCard.addEventListener('click', () => {
+            if (!uploadedLogoGlobal) {
+                logoFileInput.click();
+            }
+        });
+
+        // Browse cards button
+        document.getElementById('browseCardsBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            // Scroll to bestsellers section
+            const bestsellersSection = document.getElementById('bestsellers');
+            if (bestsellersSection) {
+                const navHeight = nav.offsetHeight;
+                const targetPosition = bestsellersSection.offsetTop - navHeight;
+
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // Initialize custom logo builder
+        initCustomLogoBuilder();
+
+        // Smooth scrolling for desktop nav
+        document.querySelectorAll('.nav-center a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // If it's an external link or different page, allow normal navigation
+                if (this.getAttribute('target') === '_blank' || 
+                    !this.getAttribute('href').startsWith('#')) {
+                    return;
+                }
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navHeight = nav.offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // CAROUSEL FUNCTIONALITY WITH SWIPE AND CIRCULAR SCROLLING
+        const carouselSection = document.querySelector('.carousel-section');
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselPrev = document.getElementById('carouselPrev');
+        const carouselNext = document.getElementById('carouselNext');
+        const carouselDots = document.getElementById('carouselDots');
+        const carouselCards = document.querySelectorAll('.plastic-carousel-card');
+        const carouselWrapper = document.querySelector('.plastic-carousel-wrapper');
+
+        let currentSlide = 0;
+        let cardsPerView = 3;
+        let totalSlides = Math.ceil(carouselCards.length / cardsPerView);
+
+        // Initialize carousel
+        function initCarousel() {
+            updateCardsPerView();
+            createDots();
+            updateCarousel();
+            updateCarouselBackground();
+            
+            // Add swipe functionality
+            addSwipeListeners();
+        }
+
+        // Update cards per view based on screen size
+        function updateCardsPerView() {
+            if (window.innerWidth <= 768) {
+                cardsPerView = 1;
+            } else if (window.innerWidth <= 1024) {
+                cardsPerView = 2;
+            } else {
+                cardsPerView = 3;
+            }
+            totalSlides = Math.ceil(carouselCards.length / cardsPerView);
+            createDots();
+            updateCarousel();
+            updateCarouselBackground();
+        }
+
+        // Create dots for carousel
+        function createDots() {
+            carouselDots.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('carousel-dot');
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                }
+                dot.addEventListener('click', () => {
+                    currentSlide = i;
+                    updateCarousel();
+                    updateCarouselBackground();
+                });
+                carouselDots.appendChild(dot);
+            }
+        }
+
+        // Update carousel position with smooth animation
+        function updateCarousel() {
+            const cardWidth = carouselCards[0].offsetWidth + 30; // width + gap
+            const translateX = -currentSlide * cardsPerView * cardWidth;
+            carouselTrack.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            carouselTrack.style.transform = `translateX(${translateX}px)`;
+            
+            // Update dots
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Update navigation buttons
+            carouselPrev.classList.toggle('disabled', !isCarouselCircular && currentSlide === 0);
+            carouselNext.classList.toggle('disabled', !isCarouselCircular && currentSlide >= totalSlides - 1);
+        }
+
+        // Update carousel background based on current slide
+        function updateCarouselBackground() {
+            // Get the first card in the current slide
+            const firstCardIndex = currentSlide * cardsPerView;
+            if (carouselCards[firstCardIndex]) {
+                const plasticType = carouselCards[firstCardIndex].dataset.plastic;
+                const newBackground = carouselBackgroundMap[plasticType] || 'var(--carousel-blue-bg)';
+                
+                if (newBackground !== currentCarouselBackground) {
+                    carouselSection.style.background = newBackground;
+                    currentCarouselBackground = newBackground;
+                }
+            }
+        }
+
+        // CAROUSEL BACKGROUND COLOR CHANGER ON CARD HOVER
+        // Function to update carousel background based on hovered card
+        function updateCarouselBackgroundOnHover(plasticType) {
+            const newBackground = carouselBackgroundMap[plasticType] || 'var(--carousel-blue-bg)';
+            // Always apply on hover (even if it's the same as the current slide) so the effect is visible
+            carouselSection.style.background = newBackground;
+            document.body.style.background = newBackground;
+            document.documentElement.style.background = newBackground;
+        }
+
+        // Function to reset carousel background to current slide
+        function resetCarouselBackgroundToCurrent() {
+            // Restore the carousel section to whatever slide is active
+            updateCarouselBackground();
+            // Restore the rest of the page to the default plastic page gradient
+            const defaultPageBg = 'linear-gradient(135deg, #0A1A2F 0%, #1A2B4F 100%)';
+            document.body.style.background = defaultPageBg;
+            document.documentElement.style.background = defaultPageBg;
+        }
+
+        // Add hover event listeners to carousel cards
+        carouselCards.forEach(card => {
+            const plasticType = card.dataset.plastic;
+            
+            card.addEventListener('mouseenter', () => {
+                updateCarouselBackgroundOnHover(plasticType);
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                resetCarouselBackgroundToCurrent();
+            });
+            
+            // For touch devices
+            card.addEventListener('touchstart', () => {
+                updateCarouselBackgroundOnHover(plasticType);
+            });
+            
+            card.addEventListener('touchend', () => {
+                setTimeout(resetCarouselBackgroundToCurrent, 1000);
+            });
+        });
+
+        // Next slide with circular scrolling
+        function nextSlide() {
+            if (isCarouselCircular) {
+                currentSlide = (currentSlide + 1) % totalSlides;
+            } else if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+            }
+            updateCarousel();
+            updateCarouselBackground();
+        }
+
+        // Previous slide with circular scrolling
+        function prevSlide() {
+            if (isCarouselCircular) {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            } else if (currentSlide > 0) {
+                currentSlide--;
+            }
+            updateCarousel();
+            updateCarouselBackground();
+        }
+
+        // SWIPE FUNCTIONALITY
+        function addSwipeListeners() {
+            let startX = 0;
+            let currentX = 0;
+            let isSwiping = false;
+            
+            // Mouse events
+            carouselWrapper.addEventListener('mousedown', (e) => {
+                startSwipe(e.clientX);
+            });
+            
+            carouselWrapper.addEventListener('mousemove', (e) => {
+                if (isSwiping) {
+                    handleSwipeMove(e.clientX);
+                }
+            });
+            
+            carouselWrapper.addEventListener('mouseup', () => {
+                endSwipe();
+            });
+            
+            carouselWrapper.addEventListener('mouseleave', () => {
+                if (isSwiping) {
+                    endSwipe();
+                }
+            });
+            
+            // Touch events
+            carouselWrapper.addEventListener('touchstart', (e) => {
+                startSwipe(e.touches[0].clientX);
+            }, { passive: true });
+            
+            carouselWrapper.addEventListener('touchmove', (e) => {
+                if (isSwiping) {
+                    handleSwipeMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+            
+            carouselWrapper.addEventListener('touchend', () => {
+                endSwipe();
+            });
+            
+            function startSwipe(x) {
+                startX = x;
+                currentX = x;
+                isSwiping = true;
+                carouselTrack.style.transition = 'none';
+            }
+            
+            function handleSwipeMove(x) {
+                if (!isSwiping) return;
+                
+                currentX = x;
+                const diff = startX - currentX;
+                
+                // Move track while dragging
+                const cardWidth = carouselCards[0].offsetWidth + 30;
+                const baseTranslate = -currentSlide * cardsPerView * cardWidth;
+                const dragTranslate = -diff;
+                carouselTrack.style.transform = `translateX(${baseTranslate + dragTranslate}px)`;
+            }
+            
+            function endSwipe() {
+                if (!isSwiping) return;
+                
+                const diff = startX - currentX;
+                const cardWidth = carouselCards[0].offsetWidth + 30;
+                const threshold = cardWidth * 0.2; // 20% of card width threshold
+                
+                // Determine if swipe is significant enough to change slide
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0) {
+                        // Swipe left - next slide
+                        nextSlide();
+                    } else {
+                        // Swipe right - previous slide
+                        prevSlide();
+                    }
+                } else {
+                    // Return to current slide
+                    updateCarousel();
+                }
+                
+                isSwiping = false;
+            }
+        }
+
+        // Event listeners for carousel navigation
+        carouselPrev.addEventListener('click', prevSlide);
+        carouselNext.addEventListener('click', nextSlide);
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Plastic Page loaded with enhanced features:');
+            console.log('1. SWIPEABLE CAROUSEL with touch & mouse support ✓');
+            console.log('2. REMOVED upload from hero card ✓');
+            console.log('3. AUTO-SLIDE every 5 seconds ✓');
+            console.log('4. MOBILE OPTIMIZED: EXTRA SMALL plastic color buttons ✓');
+            console.log('5. Working carousel with navigation arrows ✓');
+            console.log('6. Full cards displayed (not cut in half) ✓');
+            console.log('7. Finish modal with quantity adjustment ✓');
+            console.log('8. Carousel background changes on card hover ✓');
+            console.log('9. WhatsApp links updated to +447754888841 ✓');
+            console.log('10. All prices set to £65 ✓');
+            
+            initCarousel(); // Initialize swipeable carousel
+            updateCart();
+            
+            // Add highlight style for selected plastic text
+            const style = document.createElement('style');
+            style.textContent = `
+                .highlight-text {
+                    color: var(--plastic-light);
+                    font-weight: 700;
+                    text-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+                }
+                
+                /* Ensure images display properly */
+                .webp-container {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    height: 100%;
+                }
+                
+                .webp-container img.webp-image {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border: none;
+                    outline: none;
+                    box-shadow: none;
+                    background: transparent;
+                }
+                
+                /* Finish modal styles */
+                .finish-options {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                    margin-bottom: 20px;
+                }
+                
+                @media (min-width: 768px) {
+                    .finish-options {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                }
+                
+                .finish-option {
+                    background: rgba(33, 150, 243, 0.1);
+                    border-radius: 18px;
+                    padding: 25px;
+                    cursor: pointer;
+                    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    text-align: center;
+                    border: 2px solid transparent;
+                    position: relative;
+                    overflow: hidden;
+                }
+                
+                .finish-option:hover {
+                    background: rgba(33, 150, 243, 0.15);
+                    transform: translateY(-5px);
+                    box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+                }
+                
+                .finish-option.selected {
+                    background: rgba(33, 150, 243, 0.2);
+                    border-color: var(--plastic-light);
+                    box-shadow: 0 20px 40px rgba(33, 150, 243, 0.3);
+                }
+                
+                .finish-image {
+                    width: 100%;
+                    height: 120px;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    margin-bottom: 20px;
+                    border: 1px solid rgba(227, 242, 253, 0.3);
+                    background: rgba(0, 0, 0, 0.2);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .finish-label {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    font-size: 1.1rem;
+                    font-weight: 800;
+                    color: var(--white);
+                    margin-bottom: 8px;
+                }
+                
+                .finish-price {
+                    font-size: 0.95rem;
+                    color: var(--plastic-light);
+                    font-weight: 600;
+                    margin-bottom: 15px;
+                }
+                
+                .finish-description {
+                    font-size: 0.9rem;
+                    color: rgba(255, 255, 255, 0.8);
+                    line-height: 1.5;
+                    text-align: left;
+                }
+                
+                .finish-actions {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    padding-top: 20px;
+                }
+                
+                @media (min-width: 480px) {
+                    .finish-actions {
+                        flex-direction: row;
+                        justify-content: center;
+                    }
+                }
+                
+                .btn-cancel,
+                .btn-confirm {
+                    padding: 18px 28px;
+                    border-radius: 14px;
+                    font-weight: 800;
+                    font-size: 16px;
+                    cursor: pointer;
+                    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    flex: 1;
+                    min-width: 0;
+                    border: none;
+                    letter-spacing: 0.5px;
+                    text-align: center;
+                    min-height: 56px;
+                }
+                
+                @media (min-width: 480px) {
+                    .btn-cancel,
+                    .btn-confirm {
+                        min-width: 140px;
+                        flex: 0 1 auto;
+                    }
+                }
+                
+                .btn-cancel {
+                    background: rgba(33, 150, 243, 0.15);
+                    color: var(--white);
+                    border: 1px solid rgba(227, 242, 253, 0.3);
+                }
+                
+                .btn-cancel:hover {
+                    background: rgba(33, 150, 243, 0.25);
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.2);
+                }
+                
+                .btn-confirm {
+                    background: var(--plastic-gradient);
+                    color: var(--white);
+                    box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+                }
+                
+                .btn-confirm:hover:not(:disabled) {
+                    transform: translateY(-3px);
+                    box-shadow: 0 15px 35px rgba(33, 150, 243, 0.5);
+                }
+                
+                .btn-confirm:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                    transform: none !important;
+                    box-shadow: none !important;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Update carousel on window resize
+        window.addEventListener('resize', () => {
+            updateCardsPerView();
+        });
+</script>
+
+<script>
+/* Page background colour follows hovered PLASTIC carousel card (all cards, including clones) */
+(() => {
+  const track = document.querySelector('.plastic-carousel-track');
+  if (!track) return;
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const allowed = new Set(['pink','purple','yellow','red','blue','green','orange','gold','silver','white','black']);
+
+  function getColor(card) {
+    const fromData = (card.dataset.plastic || card.dataset.color || '').trim().toLowerCase();
+    if (allowed.has(fromData)) return fromData;
+
+    for (const cls of card.classList) {
+      const c = cls.toLowerCase();
+      if (allowed.has(c)) return c;
+    }
+
+    return null;
+  }
+
+  function apply(color) {
+    const value = getComputedStyle(root).getPropertyValue(`--carousel-${color}-bg`).trim();
+    if (value) body.style.background = value;
+  }
+
+  track.addEventListener('mouseover', (e) => {
+    const card = e.target.closest('.plastic-carousel-card');
+    if (!card || !track.contains(card)) return;
+
+    const color = getColor(card);
+    if (!color) return;
+
+    apply(color);
+  });
+
+  track.addEventListener('mouseout', (e) => {
+    // Only reset when leaving the track or moving to a non-card element
+    const to = e.relatedTarget;
+    const stillInsideCard = to && track.contains(to) && to.closest('.plastic-carousel-card');
+    if (stillInsideCard) return;
+
+    body.style.background = '';
+  });
+})();
+</script>
+</body>
+</html>
